@@ -1,0 +1,26 @@
+[vague_symbol_name]
+# Without `bar` and `shape`: here they are drawn on the screen.
+forbidden_segments = [
+  "util",
+  "utils",
+  "helper",
+  "helpers",
+  "misc",
+  "stuff",
+  "thing",
+  "things",
+  "manager",
+  "impl",
+  "obj",
+  "foo",
+  "baz",
+  "temp",
+  "tmp",
+  "dummy",
+  "my",
+]
+
+[untyped_value_in_signature]
+# What a checkout remembers is told apart by name, and each value is read into its type.
+# Window tests write what is on screen as the program keeps it.
+allowed_paths = ["state::kept::", "agents::", "code::", "fidele::", "lines::"]

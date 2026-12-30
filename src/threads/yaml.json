@@ -1,0 +1,166 @@
+[
+  ["", "\"\""],
+  ["a", "a"],
+  ["- x", "\"- x\""],
+  ["-x", "-x"],
+  ["?", "\"?\""],
+  ["true", "\"true\""],
+  ["No", "No"],
+  ["123", "\"123\""],
+  ["1e3", "\"1e3\""],
+  ["0x1F", "\"0x1F\""],
+  [".5", "\".5\""],
+  ["~", "\"~\""],
+  ["a: b", "\"a: b\""],
+  ["a:b", "a:b"],
+  ["a #b", "\"a #b\""],
+  ["a#b", "a#b"],
+  ["#a", "\"#a\""],
+  ["it's", "it's"],
+  ["say \"hi\"", "say \"hi\""],
+  ["\"it's\"", "\"\\\"it's\\\"\""],
+  ["{a}", "\"{a}\""],
+  ["}", "\"}\""],
+  ["a,b", "a,b"],
+  ["@x", "\"@x\""],
+  ["x:", "\"x:\""],
+  ["a ", "\"a \""],
+  ["  a", "\"  a\""],
+  ["%a", "\"%a\""],
+  ["---", "---"],
+  ["...", "..."],
+  ["\tindented", "\"\\tindented\""],
+  ["a\tb", "a\tb"],
+  ["a\\b", "a\\b"],
+  ["\\ \"", "\\ \""],
+  ["const value of the calendar month const value", "const value of the calendar month const value"],
+  [
+    "const value of the calendar month const value of the calendar month const value of the calendar month",
+    "const value of the calendar month const value of the calendar month const value of the calendar month"
+  ],
+  [
+    "const value of the calendar month const value of the calendar month const value of the calendar month const value of the calendar month const value of the calendar month const value of the calendar month const value of the",
+    "const value of the calendar month const value of the calendar month const value of the calendar month const value of the calendar month const value of the calendar month const value of the calendar month const value of the"
+  ],
+  [
+    "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  ],
+  [
+    "const value of the calendar yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy const value of the calendar month const value of",
+    "const value of the calendar yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy const value of the calendar month const value of"
+  ],
+  [
+    "\"const value of the calendar month const value of the calendar month const value of the calendar month const value of the calendar month const value of the calendar month\"",
+    "'\"const value of the calendar month const value of the calendar month const value of the calendar month const value of the calendar month const value of the calendar month\"'"
+  ],
+  [
+    "// const value of the calendar month const value of the calendar month const value of the calendar month const value of the calendar month const value of the calendar month",
+    "// const value of the calendar month const value of the calendar month const value of the calendar month const value of the calendar month const value of the calendar month"
+  ],
+  [
+    "it's: const value of the calendar month const value of the calendar month const value of the calendar month const value of the calendar month const value of the calendar month",
+    "\"it's: const value of the calendar month const value of the calendar month const value of the calendar month const value of the calendar month const value of the calendar month\""
+  ],
+  [
+    "привет мир привет мир привет мир привет мир привет мир привет мир привет мир привет мир привет мир привет мир привет мир привет мир",
+    "привет мир привет мир привет мир привет мир привет мир привет мир привет мир привет мир привет мир привет мир привет мир привет мир"
+  ],
+  [
+    "😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀",
+    "😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀 😀"
+  ],
+  [
+    "'😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀: яяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяя",
+    "\"'😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀: яяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяя\""
+  ],
+  ["a\nb", "|-\n  a\n  b"],
+  ["  a\n    b\n  c", "|2-\n    a\n      b\n    c"],
+  ["\na", "|-\n  \n  a"],
+  ["a\n", "|\n  a"],
+  ["a\n\n", "|+\n  a\n"],
+  ["a\n\nb", "|-\n  a\n\n  b"],
+  ["\n\n  a\n", "|2\n  \n\n    a"],
+  ["a\n  ", "\"a\\n  \""],
+  ["a\n \n", "|+\n  a\n   "],
+  ["\n", "|+\n  "],
+  ["\n\n", "|+\n  \n"],
+  ["  \n a", "|2-\n    \n   a"],
+  ["if (x) {\n  y();\n}", "|-\n  if (x) {\n    y();\n  }"],
+  ["---\na", "|-\n  ---\n  a"],
+  ["### A · b\n---\n", "|\n  ### A · b\n  ---"],
+  [
+    "# const value of the calendar month const value of the calendar month const value of the calendar month const value\nshort",
+    "|-\n  # const value of the calendar month const value of the calendar month const value of the calendar month const value\n  short"
+  ],
+  [
+    "const value of the calendar month const value of the calendar month const value of the calendar month const value\nconst value of the calendar month const value of the calendar month const value of the calendar month const value of the",
+    "|-\n  const value of the calendar month const value of the calendar month const value of the calendar month const value\n  const value of the calendar month const value of the calendar month const value of the calendar month const value of the"
+  ],
+  [
+    "const value of the calendar month const value of the calendar month const value of the calendar month const value\n\nconst value of the calendar month const value of the calendar month const value of the calendar month const value of the\n",
+    "|\n  const value of the calendar month const value of the calendar month const value of the calendar month const value\n\n  const value of the calendar month const value of the calendar month const value of the calendar month const value of the"
+  ],
+  [
+    "  const x = const value of the calendar month const value of the calendar month const value of the calendar month const value;\n  y();",
+    "|2-\n    const x = const value of the calendar month const value of the calendar month const value of the calendar month const value;\n    y();"
+  ],
+  [
+    "a\n  const value of the calendar month const value of the calendar month const value of the calendar month const value\nb",
+    "|-\n  a\n    const value of the calendar month const value of the calendar month const value of the calendar month const value\n  b"
+  ],
+  [
+    "const value of the calendar month const value of the calendar month const value of the calendar month const value\n  more\n\n    const value of the calendar month const value of the calendar month const value of the calendar month\n\nend",
+    "|-\n  const value of the calendar month const value of the calendar month const value of the calendar month const value\n    more\n\n      const value of the calendar month const value of the calendar month const value of the calendar month\n\n  end"
+  ],
+  [
+    "const value of the calendar month const value of the calendar month const value of the calendar month const value\n  more\n\nend\n  x",
+    "|-\n  const value of the calendar month const value of the calendar month const value of the calendar month const value\n    more\n\n  end\n    x"
+  ],
+  [
+    "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nb",
+    "|-\n  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n  b"
+  ],
+  [
+    "  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nb",
+    "|2-\n    xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n  b"
+  ],
+  [
+    "const value of the calendar month const value of the calendar month const value of the calendar month const value\n\tconst value of the calendar month const value of the calendar month const value of the calendar month const value\n",
+    "|\n  const value of the calendar month const value of the calendar month const value of the calendar month const value\n  \tconst value of the calendar month const value of the calendar month const value of the calendar month const value"
+  ],
+  [
+    "   const value of the calendar month const value of the calendar month const value of the calendar month const value\n   const value of the calendar month const value of the calendar month const value of the calendar month",
+    "|2-\n     const value of the calendar month const value of the calendar month const value of the calendar month const value\n     const value of the calendar month const value of the calendar month const value of the calendar month"
+  ],
+  ["a\r\nb", "\"a\\r\\nb\""],
+  [
+    "a\r\n  b\r\n\r\nc const value of the calendar month const value of the calendar month const value of the calendar month const value",
+    "\"a\\r\n\n  \\  b\\r\n\n  \\r\n\n  c const value of the calendar month const value of the calendar month const value of the calendar month const value\""
+  ],
+  ["\u001b[0m", "\"\\e[0m\""],
+  ["\u0000\u0007\u000b\u0001", "\"\\0\\a\\v\\x01\""],
+  [
+    "const value of the calendar month const value of the calendar month \r\n const value of the calendar month const value of the calendar month const value\r",
+    "\"const value of the calendar month const value of the calendar month \\r\n\n  \\ const value of the calendar month const value of the calendar month const value\\r\""
+  ],
+  [
+    "\rzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+    "\"\\rzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\""
+  ],
+  [
+    "\r\\\"\r\\\"\r\\\"\r\\\"\r\\\"\r\\\"\r\\\"\r\\\"\r\\\"\r\\\"\r\\\"\r\\\"\r\\\"\r\\\"\r\\\"\r\\\"\r\\\"\r\\\"\r\\\"\r\\\"\r\\\"\r\\\"\r\\\"\r\\\"\r\\\"\r\\\"\r\\\"\r\\\"\r\\\"\r\\\"\r\\\"\r\\\"\r\\\"\r\\\"\r\\\"\r\\\"\r\\\"\r\\\"\r\\\"\r\\\"",
+    "\"\\r\\\\\\\"\\r\\\\\\\"\\r\\\\\\\"\\r\\\\\\\"\\r\\\\\\\"\\r\\\\\\\"\\r\\\\\\\"\\r\\\\\\\"\\r\\\\\\\"\\r\\\\\\\"\\r\\\\\\\"\\r\\\\\\\"\\r\\\\\\\"\\r\\\\\\\"\\r\\\\\\\"\\r\\\\\\\"\\r\\\\\\\"\\r\\\\\\\"\\r\\\\\\\"\\r\\\\\\\"\\r\\\\\\\"\\r\\\\\\\"\\r\\\\\\\"\\r\\\\\\\"\\r\\\\\\\"\\r\\\\\\\"\\r\\\\\\\"\\r\\\\\\\"\\r\\\\\\\"\\r\\\\\\\"\\r\\\\\\\"\\r\\\\\\\"\\r\\\\\\\"\\r\\\\\\\"\\r\\\\\\\"\\r\\\\\\\"\\r\\\\\\\"\\r\\\\\\\"\\r\\\\\\\"\\r\\\\\\\"\""
+  ],
+  [
+    "const value of the calendar month const value of the calendar month const value of the calendar month   x\nconst value of",
+    "|-\n  const value of the calendar month const value of the calendar month const value of the calendar month   x\n  const value of"
+  ],
+  ["a \nb", "|-\n  a \n  b"],
+  ["a: b\nc", "|-\n  a: b\n  c"],
+  ["\"q\"\nx", "|-\n  \"q\"\n  x"],
+  [
+    "\r a  b a  b a  b a  b a  b a  b a  b a  b a  b a  b a  b a  b a  b a  b a  b a  b a  b a  b a  b a  b a  b a  b a  b a  b a  b a  b a  b a  b a  b a  b ",
+    "\"\\r a  b a  b a  b a  b a  b a  b a  b a  b a  b a  b a  b a  b a  b a  b a  b a  b a  b a  b a  b a  b a  b a  b a  b a  b a  b a  b a  b a  b a  b a  b \""
+  ]
+]

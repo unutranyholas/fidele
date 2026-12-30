@@ -1,0 +1,5 @@
+#!/bin/sh
+staged=$(git diff --cached --name-only -- '*.rs' '*.toml' Cargo.lock src tests themes)
+# Git tells a hook its index and author; tests make repositories of their own and must not use them.
+unset $(env | sed -n 's/^\(GIT_[A-Z_]*\)=.*/\1/p')
+[ -z "$staged" ] || tools/dylint/check.sh

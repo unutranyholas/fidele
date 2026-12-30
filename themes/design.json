@@ -1,0 +1,71 @@
+{
+  "tints": {
+    "Focus": { "hue": 79, "intensity": 1 },
+    "Unread": { "hue": 272, "intensity": 1 },
+    "Deleted": { "hue": 39, "intensity": 0.85 },
+    "Added": { "hue": 160, "intensity": 1 },
+    "Waves": { "hue": 256, "intensity": 0 }
+  },
+  "steps": {
+    "Focus": 9,
+    "Unread": 7,
+    "DeletedLines": 3,
+    "AddedLines": 3,
+    "DeletedWords": 3,
+    "AddedWords": 3,
+    "Deletions": 9,
+    "Additions": 9,
+    "Waves": 7
+  },
+  "fonts": {
+    "interface": { "family": "Inter Variable", "axes": {} },
+    "code": { "family": "JetBrains Mono", "axes": {} }
+  },
+  "grid": { "cell": 8 },
+  "text": { "interface": 12, "interfaceLine": 16, "docs": 12.5, "counts": 10 },
+  "icons": { "button": 14, "menu": 12 },
+  "title": { "height": 40, "side": 16, "button": 24, "gap": 8, "widestName": 320 },
+  "window": {
+    "margin": 16,
+    "apart": 48,
+    "narrowest": 320,
+    "lowest": 144,
+    "opensNarrowest": 368,
+    "opensLowest": 120,
+    "opensTallest": 720,
+    "opensWidestPart": 0.66,
+    "cascade": 28
+  },
+  "note": { "width": 340, "apart": 24, "draft": 150, "message": 64, "tallest": 420 },
+  "code": {
+    "font": 12,
+    "line": 16,
+    "edge": 16,
+    "numberGap": 8,
+    "padding": 8,
+    "divider": 32,
+    "fileHeading": 40,
+    "filesApart": 24
+  },
+  "wave": { "length": 16, "height": 1.5, "line": 1, "hoveredLine": 2 },
+  "scrollbar": { "width": 11, "inset": 2, "thumb": 0.14, "mark": 1, "markStep": 3 },
+  "reading": { "strip": 2, "leastCircle": 6, "mostCircle": 12, "leastLines": 10, "mostLines": 3000 },
+  "sidebar": {
+    "width": 256,
+    "narrowest": 180,
+    "widestPart": 0.5,
+    "tab": 32,
+    "tabLine": 2,
+    "side": 8,
+    "sign": 8,
+    "gap": 8,
+    "step": 16,
+    "icon": 12,
+    "row": 24,
+    "listPadding": 8,
+    "corner": 5,
+    "commits": 260,
+    "fewestCommits": 60
+  },
+  "thread": { "line": 1.5, "start": 3, "end": 2.5 }
+}

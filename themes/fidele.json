@@ -1,0 +1,209 @@
+{
+  "name": "Fidele",
+  "themes": [
+    {
+      "name": "Fidele Light",
+      "mode": "light",
+      "font.size": 16,
+      "mono_font.size": 12,
+      "colors": {
+        "background": "#ffffff",
+        "foreground": "#09090b",
+        "popover.background": "#ffffff",
+        "popover.foreground": "#09090b",
+        "primary.background": "#fdc700",
+        "primary.foreground": "#733e0a",
+        "secondary.background": "#f4f4f5",
+        "secondary.foreground": "#09090b",
+        "muted.background": "#f4f4f5",
+        "muted.foreground": "#71717b",
+        "accent.background": "#f4f4f5",
+        "accent.foreground": "#09090b",
+        "border": "#e4e4e7",
+        "input.border": "#e4e4e7",
+        "ring": "#9f9fa9",
+        "selection.background": "#fdc70066",
+        "sidebar.background": "#fafafa",
+        "sidebar.foreground": "#09090b",
+        "sidebar.border": "#e4e4e7",
+        "list.hover.background": "#f4f4f5",
+        "title_bar.background": "#ffffff",
+        "title_bar.border": "#e4e4e7",
+        "warning.background": "#fe9a00",
+        "danger.background": "#e7000b"
+      },
+      "highlight": {
+        "editor.foreground": "#24292e",
+        "editor.background": "#ffffff",
+        "editor.line_number": "#9f9fa9",
+        "syntax": {
+          "attribute": {
+            "color": "#6f42c1"
+          },
+          "boolean": {
+            "color": "#005cc5"
+          },
+          "comment": {
+            "color": "#6a737d"
+          },
+          "comment.doc": {
+            "color": "#6a737d"
+          },
+          "constant": {
+            "color": "#005cc5"
+          },
+          "constructor": {
+            "color": "#6f42c1"
+          },
+          "embedded": {
+            "color": "#24292e"
+          },
+          "function": {
+            "color": "#6f42c1"
+          },
+          "keyword": {
+            "color": "#d73a49"
+          },
+          "label": {
+            "color": "#e36209"
+          },
+          "number": {
+            "color": "#005cc5"
+          },
+          "operator": {
+            "color": "#d73a49"
+          },
+          "property": {
+            "color": "#24292e"
+          },
+          "string": {
+            "color": "#032f62"
+          },
+          "string.escape": {
+            "color": "#005cc5"
+          },
+          "string.regex": {
+            "color": "#032f62"
+          },
+          "tag": {
+            "color": "#22863a"
+          },
+          "type": {
+            "color": "#6f42c1"
+          },
+          "variable": {
+            "color": "#24292e"
+          },
+          "variable.special": {
+            "color": "#005cc5"
+          },
+          "title": {
+            "color": "#005cc5"
+          }
+        }
+      }
+    },
+    {
+      "name": "Fidele Dark",
+      "mode": "dark",
+      "font.size": 16,
+      "mono_font.size": 12,
+      "colors": {
+        "background": "#09090b",
+        "foreground": "#fafafa",
+        "popover.background": "#18181b",
+        "popover.foreground": "#fafafa",
+        "primary.background": "#f0b100",
+        "primary.foreground": "#733e0a",
+        "secondary.background": "#27272a",
+        "secondary.foreground": "#fafafa",
+        "muted.background": "#27272a",
+        "muted.foreground": "#9f9fa9",
+        "accent.background": "#27272a",
+        "accent.foreground": "#fafafa",
+        "border": "#ffffff1a",
+        "input.border": "#ffffff26",
+        "ring": "#71717b",
+        "selection.background": "#f0b10066",
+        "sidebar.background": "#18181b",
+        "sidebar.foreground": "#fafafa",
+        "sidebar.border": "#ffffff1a",
+        "list.hover.background": "#27272a",
+        "title_bar.background": "#18181b",
+        "title_bar.border": "#ffffff1a",
+        "warning.background": "#fe9a00",
+        "danger.background": "#ff6467"
+      },
+      "highlight": {
+        "editor.foreground": "#e1e4e8",
+        "editor.background": "#24292e",
+        "editor.line_number": "#71717b",
+        "syntax": {
+          "attribute": {
+            "color": "#b392f0"
+          },
+          "boolean": {
+            "color": "#79b8ff"
+          },
+          "comment": {
+            "color": "#6a737d"
+          },
+          "comment.doc": {
+            "color": "#6a737d"
+          },
+          "constant": {
+            "color": "#79b8ff"
+          },
+          "constructor": {
+            "color": "#b392f0"
+          },
+          "embedded": {
+            "color": "#e1e4e8"
+          },
+          "function": {
+            "color": "#b392f0"
+          },
+          "keyword": {
+            "color": "#f97583"
+          },
+          "label": {
+            "color": "#ffab70"
+          },
+          "number": {
+            "color": "#79b8ff"
+          },
+          "operator": {
+            "color": "#f97583"
+          },
+          "property": {
+            "color": "#e1e4e8"
+          },
+          "string": {
+            "color": "#9ecbff"
+          },
+          "string.escape": {
+            "color": "#79b8ff"
+          },
+          "string.regex": {
+            "color": "#9ecbff"
+          },
+          "tag": {
+            "color": "#85e89d"
+          },
+          "type": {
+            "color": "#b392f0"
+          },
+          "variable": {
+            "color": "#e1e4e8"
+          },
+          "variable.special": {
+            "color": "#79b8ff"
+          },
+          "title": {
+            "color": "#79b8ff"
+          }
+        }
+      }
+    }
+  ]
+}

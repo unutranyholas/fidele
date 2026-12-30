@@ -1,0 +1,360 @@
+[
+  [
+    {
+      "id": "2026-12-26-abc123",
+      "path": "src/a.ts",
+      "lines": [2, 3],
+      "snippet": "b",
+      "status": "open",
+      "lost": false,
+      "messages": [{ "author": "Claude", "at": "2026-12-21T10:00", "text": "x" }]
+    },
+    "{\n  id: '2026-12-26-abc123',\n  path: 'src/a.ts',\n  lines: [ 2, 3 ],\n  snippet: 'b',\n  status: 'open',\n  lost: false,\n  messages: [ { author: 'Claude', at: '2026-12-21T10:00', text: 'x' } ]\n}"
+  ],
+  [
+    {
+      "id": "2026-12-26-abc123",
+      "path": "src/a.ts",
+      "lines": [2, 3],
+      "snippet": "b\nc",
+      "status": "open",
+      "lost": false,
+      "messages": [{ "author": "Claude", "at": "2026-12-21T10:00", "text": "it's" }]
+    },
+    "{\n  id: '2026-12-26-abc123',\n  path: 'src/a.ts',\n  lines: [ 2, 3 ],\n  snippet: 'b\\nc',\n  status: 'open',\n  lost: false,\n  messages: [ { author: 'Claude', at: '2026-12-21T10:00', text: \"it's\" } ]\n}"
+  ],
+  [
+    {
+      "id": "2026-12-26-abc123",
+      "path": "src/a.ts",
+      "lines": [2, 3],
+      "snippet": "it's \"q\"",
+      "status": "open",
+      "lost": false,
+      "messages": [
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "`a` it's \"q\"" },
+        {
+          "author": "Claude",
+          "at": "2026-12-21T10:00",
+          "text": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word "
+        }
+      ]
+    },
+    "{\n  id: '2026-12-26-abc123',\n  path: 'src/a.ts',\n  lines: [ 2, 3 ],\n  snippet: `it's \"q\"`,\n  status: 'open',\n  lost: false,\n  messages: [\n    { author: 'Claude', at: '2026-12-21T10:00', text: '`a` it\\'s \"q\"' },\n    {\n      author: 'Claude',\n      at: '2026-12-21T10:00',\n      text: 'word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word '\n    }\n  ]\n}"
+  ],
+  [
+    {
+      "id": "2026-12-26-abc123",
+      "path": "src/a.ts",
+      "lines": [2, 3],
+      "snippet": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word \nword word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+      "status": "open",
+      "lost": false,
+      "messages": [
+        {
+          "author": "Claude",
+          "at": "2026-12-21T10:00",
+          "text": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word \nword word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word \n"
+        }
+      ]
+    },
+    "{\n  id: '2026-12-26-abc123',\n  path: 'src/a.ts',\n  lines: [ 2, 3 ],\n  snippet: 'word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word \\n' +\n    'word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ',\n  status: 'open',\n  lost: false,\n  messages: [\n    {\n      author: 'Claude',\n      at: '2026-12-21T10:00',\n      text: 'word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word \\n' +\n        'word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word \\n'\n    }\n  ]\n}"
+  ],
+  [
+    {
+      "id": "2026-12-26-abc123",
+      "path": "src/a.ts",
+      "lines": [2, 3],
+      "snippet": "\\ \u001b  é 😀 \r\t\b\f\u000b ${a}'\"",
+      "status": "open",
+      "lost": false,
+      "messages": [{ "author": "Claude", "at": "2026-12-21T10:00", "text": "" }]
+    },
+    "{\n  id: '2026-12-26-abc123',\n  path: 'src/a.ts',\n  lines: [ 2, 3 ],\n  snippet: '\\\\ \\x1B \\x7F é 😀 \\r\\t\\b\\f\\x0B ${a}\\'\"',\n  status: 'open',\n  lost: false,\n  messages: [ { author: 'Claude', at: '2026-12-21T10:00', text: '' } ]\n}"
+  ],
+  [
+    {
+      "id": "2026-12-26-abc123",
+      "path": "src/a.ts",
+      "lines": [2, 3],
+      "snippet": "b",
+      "status": "open",
+      "lost": false,
+      "messages": []
+    },
+    "{\n  id: '2026-12-26-abc123',\n  path: 'src/a.ts',\n  lines: [ 2, 3 ],\n  snippet: 'b',\n  status: 'open',\n  lost: false,\n  messages: []\n}"
+  ],
+  [
+    {
+      "id": "2026-12-26-abc123",
+      "path": "src/a.ts",
+      "lines": [2, 3],
+      "snippet": "b",
+      "status": "open",
+      "lost": false,
+      "messages": [
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "y" }
+      ]
+    },
+    "{\n  id: '2026-12-26-abc123',\n  path: 'src/a.ts',\n  lines: [ 2, 3 ],\n  snippet: 'b',\n  status: 'open',\n  lost: false,\n  messages: [\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'y' }\n  ]\n}"
+  ],
+  [
+    {
+      "id": "2026-12-26-abc123",
+      "path": "src/a.ts",
+      "lines": [2, 3],
+      "snippet": "b",
+      "status": "open",
+      "lost": false,
+      "messages": [
+        { "author": "Ihar", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "yz1234" }
+      ]
+    },
+    "{\n  id: '2026-12-26-abc123',\n  path: 'src/a.ts',\n  lines: [ 2, 3 ],\n  snippet: 'b',\n  status: 'open',\n  lost: false,\n  messages: [\n    { author: 'Ihar', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'yz1234' }\n  ]\n}"
+  ],
+  [
+    {
+      "id": "2026-12-26-abc123",
+      "path": "src/a.ts",
+      "lines": [2, 3],
+      "snippet": "b",
+      "status": "open",
+      "lost": false,
+      "messages": [{ "author": "Claude", "at": "2026-12-21T10:00", "text": "xxxxxxxxxxx" }]
+    },
+    "{\n  id: '2026-12-26-abc123',\n  path: 'src/a.ts',\n  lines: [ 2, 3 ],\n  snippet: 'b',\n  status: 'open',\n  lost: false,\n  messages: [ { author: 'Claude', at: '2026-12-21T10:00', text: 'xxxxxxxxxxx' } ]\n}"
+  ],
+  [
+    {
+      "id": "2026-12-26-abc123",
+      "path": "src/a.ts",
+      "lines": [2, 3],
+      "snippet": "b",
+      "status": "open",
+      "lost": false,
+      "messages": [{ "author": "Claude", "at": "2026-12-21T10:00", "text": "xxxxxxxxxxxx" }]
+    },
+    "{\n  id: '2026-12-26-abc123',\n  path: 'src/a.ts',\n  lines: [ 2, 3 ],\n  snippet: 'b',\n  status: 'open',\n  lost: false,\n  messages: [\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'xxxxxxxxxxxx' }\n  ]\n}"
+  ],
+  [
+    {
+      "id": "2026-12-26-abc123",
+      "path": "src/a.ts",
+      "lines": [2, 3],
+      "snippet": "b",
+      "status": "open",
+      "lost": false,
+      "messages": [{ "author": "Claude", "at": "2026-12-21T10:00", "text": "xxxxxxxxxxxxx" }]
+    },
+    "{\n  id: '2026-12-26-abc123',\n  path: 'src/a.ts',\n  lines: [ 2, 3 ],\n  snippet: 'b',\n  status: 'open',\n  lost: false,\n  messages: [\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'xxxxxxxxxxxxx' }\n  ]\n}"
+  ],
+  [
+    {
+      "id": "2026-12-26-abc123",
+      "path": "src/a.ts",
+      "lines": [2, 3],
+      "snippet": "b",
+      "status": "open",
+      "lost": false,
+      "messages": [{ "author": "Claude", "at": "2026-12-21T10:00", "text": "xxxxxxxxxxxxxx" }]
+    },
+    "{\n  id: '2026-12-26-abc123',\n  path: 'src/a.ts',\n  lines: [ 2, 3 ],\n  snippet: 'b',\n  status: 'open',\n  lost: false,\n  messages: [\n    {\n      author: 'Claude',\n      at: '2026-12-21T10:00',\n      text: 'xxxxxxxxxxxxxx'\n    }\n  ]\n}"
+  ],
+  [
+    {
+      "id": "2026-12-26-abc123",
+      "path": "src/a.ts",
+      "lines": [2, 3],
+      "snippet": "b",
+      "status": "open",
+      "lost": false,
+      "messages": [
+        {
+          "author": "Claude",
+          "at": "2026-12-21T10:00",
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n"
+        }
+      ]
+    },
+    "{\n  id: '2026-12-26-abc123',\n  path: 'src/a.ts',\n  lines: [ 2, 3 ],\n  snippet: 'b',\n  status: 'open',\n  lost: false,\n  messages: [\n    {\n      author: 'Claude',\n      at: '2026-12-21T10:00',\n      text: 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\n'\n    }\n  ]\n}"
+  ],
+  [
+    {
+      "id": "2026-12-26-abc123",
+      "path": "src/a.ts",
+      "lines": [2, 3],
+      "snippet": "b",
+      "status": "open",
+      "lost": false,
+      "messages": [
+        {
+          "author": "Claude",
+          "at": "2026-12-21T10:00",
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n"
+        }
+      ]
+    },
+    "{\n  id: '2026-12-26-abc123',\n  path: 'src/a.ts',\n  lines: [ 2, 3 ],\n  snippet: 'b',\n  status: 'open',\n  lost: false,\n  messages: [\n    {\n      author: 'Claude',\n      at: '2026-12-21T10:00',\n      text: 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\n'\n    }\n  ]\n}"
+  ],
+  [
+    {
+      "id": "2026-12-26-abc123",
+      "path": "src/a.ts",
+      "lines": [2, 3],
+      "snippet": "a\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "status": "open",
+      "lost": false,
+      "messages": [{ "author": "Claude", "at": "2026-12-21T10:00", "text": "x" }]
+    },
+    "{\n  id: '2026-12-26-abc123',\n  path: 'src/a.ts',\n  lines: [ 2, 3 ],\n  snippet: 'a\\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx',\n  status: 'open',\n  lost: false,\n  messages: [ { author: 'Claude', at: '2026-12-21T10:00', text: 'x' } ]\n}"
+  ],
+  [
+    {
+      "id": "2026-12-26-abc123",
+      "path": "src/a.ts",
+      "lines": [2, 3],
+      "snippet": "a\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "status": "open",
+      "lost": false,
+      "messages": [{ "author": "Claude", "at": "2026-12-21T10:00", "text": "x" }]
+    },
+    "{\n  id: '2026-12-26-abc123',\n  path: 'src/a.ts',\n  lines: [ 2, 3 ],\n  snippet: 'a\\n' +\n    'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx',\n  status: 'open',\n  lost: false,\n  messages: [ { author: 'Claude', at: '2026-12-21T10:00', text: 'x' } ]\n}"
+  ],
+  [
+    {
+      "id": "2026-12-26-abc123",
+      "path": "src/a.ts",
+      "lines": [2, 3],
+      "snippet": "b",
+      "status": "open",
+      "lost": false,
+      "messages": [
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" }
+      ]
+    },
+    "{\n  id: '2026-12-26-abc123',\n  path: 'src/a.ts',\n  lines: [ 2, 3 ],\n  snippet: 'b',\n  status: 'open',\n  lost: false,\n  messages: [\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' }\n  ]\n}"
+  ],
+  [
+    {
+      "id": "2026-12-26-abc123",
+      "path": "src/a.ts",
+      "lines": [2, 3],
+      "snippet": "b",
+      "status": "open",
+      "lost": false,
+      "messages": [
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" },
+        { "author": "Claude", "at": "2026-12-21T10:00", "text": "x" }
+      ]
+    },
+    "{\n  id: '2026-12-26-abc123',\n  path: 'src/a.ts',\n  lines: [ 2, 3 ],\n  snippet: 'b',\n  status: 'open',\n  lost: false,\n  messages: [\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    { author: 'Claude', at: '2026-12-21T10:00', text: 'x' },\n    ... 1 more item\n  ]\n}"
+  ]
+]

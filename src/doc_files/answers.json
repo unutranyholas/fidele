@@ -1,0 +1,1812 @@
+{
+  "files": {
+    ".reading/docs/01-front.md": "---\ntitle: Слои\nbase: src/\nlayers:\n  views: views\n  model: >\n    model\n    odd/bom.ts\n  y: [y, \"n\"]\n---\n\nLines <Lines layer=\"views\" />, <Lines layer=\"model\" />, <Lines layer=\"nope\" />, <Lines path=\"src\" />, <Lines path=\"src/\" />, <Lines path=\"src/odd/long.ts\" />, <Lines layer=\"y\" />.\n\nUpward <Upward />, <Upward without=\"views\" />, <Upward without=\" y  model \" />\n",
+    ".reading/docs/02-nested.md": "# Nested\n\n<Columns>\n<Column title=\"In the &quot;MR&quot;\">\n\nText with <Code path=\"src/views/grid.tsx\" find=\"export function Grid\">**bold** and `code` on\ntwo\nlines</Code>.\n\n- item <Code path=\"src/views/grid.tsx\" />\n- <Code path=\"src/nope.ts\" />\n\n</Column>\n<Column title='Second'>\n  <Code path=\"src/model/a.ts\" find=\"export const a\" to=\"export { Grid\" />\n  <Code path=\"src/model/a.ts\" find=\"export const a\" to=\"gone\" /> <Code path=\"src/model/a.ts\" find=\"import\" />\n</Column>\n</Columns>\n\n<Unknown a={1 + 1} {...rest} b>inside <Code path=\"src/model/a.ts\" find=\"gone\"/></Unknown>\n\n<Lines path=\"src/model\" />\n\n> <Code\n>   path=\"src/model/a.ts\"\n>   find=\"export\"\n> />\n> quoted\n",
+    ".reading/docs/03-table.md": "| Name | Where |\n| :-- | --: |\n| `a \\| b` | <Code path=\"src/model/a.ts\" find=\"export const a\" /> |\n| Имя 😀 | <Code path=\"src/views/grid.tsx\" find=\"export const Имя = &quot;x &amp;&amp; y\" /> and [a link](https://example.com/?a=1&b=2 \"title\") |\n| ~~gone~~ <Code path=\"src/nope.ts\" find=\"x\">label</Code> | https://example.com/x, www.example.com. |\n| short |\n\nAfter ![image](a.png) and [ref][r] and [<Code path=\"src/model/a.ts\" find=\"const a\" />][r] and note[^1].\n\n[r]: https://example.com\n[^1]: A note with <Code path=\"src/model/a.ts\" />\n",
+    ".reading/docs/04-cyrillic.md": "---\ntitle: \"Кириллица 😀\"\n---\n\nПривет, 😀 мир: <Code path=\"src/views/grid.tsx\" find=\"цвет\" /> и ещё <Code path=\"src/views/grid.tsx\" find=\"Имя\">слово\nна двух строках</Code>.\n\n* пункт 😀 <Code path=\"src/model/b.ts\" find=\"emoji\" />\n\n  ```ts\n  const a = \"код\";\n  ```\n\n  1. вложенный\n  2. <Code path=\"src/model/b.ts\" find=\"crlf\" />\n\n- [ ] дело <Code path=\"src/odd/bom.ts\" find=\"first\" />\n- [x] готово\n",
+    ".reading/docs/05-crlf.md": "---\r\ntitle: CRLF\r\n---\r\n\r\n# Заголовок\r\n\r\nLine <Code path=\"src/model/b.ts\" find=\"crlf\" /> and\r\nnext <b>one\r\ntwo</b>\r\n\r\n- a\r\n- b\r\n\r\n```mermaid\r\nflowchart LR\r\n  a --> b\r\n  click a \"code:src/model/b.ts#crlf\"\r\n```\r\n\r\n<Columns>\r\n<Column>\r\n\r\nx\r\n\r\n</Column>\r\n</Columns>\r\n",
+    ".reading/docs/06-mermaid.md": "# Diagram\n\n```mermaid\nflowchart LR\n  a[\"src\"] --> b\n  click a \"code:src/model/a.ts\"\n  click b href \"code:src/model/a.ts#export const a\" \"tip\"\n  click c \"code:src/nope.ts#x\"\n  click d \"code:src/model/a.ts#gone#twice\"\n  click e \"https://example.com\"\n  click f \"code:../outside.ts\"\n  click g \"code:src/model/a.ts#\"\n```\n\n- ```mermaid\n  flowchart LR\n    click a \"code:src/nope.ts\"\n  ```\n\n~~~mermaid title\nclick a \"code:src/model/a.ts\"\n~~~\n",
+    ".reading/docs/07-attributes.md": "<Code path=\"src/views/grid.tsx\" find=\"Grid(text: &str\" />\n<Code path='src/views/grid.tsx' find='&& y\"' />\n<Code path=\"src/views/grid.tsx\" find=\"const later = () => import(\" />\n<Code path=\"src/views/grid.tsx\" path=\"other.ts\" />\n<Code path=\"../outside.ts\" />\n<Code path=\"../outside.ts\" find=\"x\" />\n<Code path=\"/src/model/a.ts\" />\n<Code path=\"./src//model/a.ts\" find=\"const a\" />\n<Code path=\"src\" />\n<Code path={\"src/model/a.ts\"} find=\"x\" />\n<Code find=\"x\" />\n<Code path=\"src/model/a.ts\" find=\"\" />\n<Code path=\"src/model/a.ts\"\n  find=\"export const a = 1;\" to=\"Grid }\" />\n\nText &str\" and &amp; and &nope; `&str\"` [x](https://e.com/?a&b 'a &t')\n\n[https://e.com/a](https://e.com/b) and [**www.e.com**](https://e.com)\n\n    indented <Code path=\"src/model/a.ts\" /> code\n",
+    ".reading/docs/08-lists.md": "1. One\n\n   ```js\n   const a = <b>;\n   ```\n\n   after\n\n   - deep\n     - deeper\n\n       <Code path=\"src/model/a.ts\" find=\"const a\" />\n\n2. Two\n   lazy\ncontinued\n\n* a\n* b\n\n\npara  \nhard break\\\nslash\n\nSetext\n===\n\n***\n\n+ x\n\n  > quote\n  > - in quote\n\n~~del~~ *em __strong__* a_b_c\n",
+    "src/model/a.test.ts": "import { Grid } from \"../views/grid\";\n",
+    "src/model/a.ts": "import { Grid } from \"../views/grid\";\nexport const a = 1;\n\nexport { Grid };\n",
+    "src/model/b.ts": "const emoji = \"😀\"; const load = import(`../views/grid`);\nexport type B = 1;\r\nexport const crlf = 1;\r\n",
+    "src/model/broken.ts": "import { from \"x\n  broken(((\n",
+    "src/model/index.ts": "export * from \"./a\";\nexport {} from \"./b\";\nimport \"./\";\n",
+    "src/odd/bom.ts": "﻿first line\nsecond\n",
+    "src/odd/long.ts": "line\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\nline\n",
+    "src/views/grid.tsx": "import { a } from \"../model/a\";\nimport type { B } from \"../model/b.ts\";\nexport { a } from \"../model/a\";\nexport * from \"../model\";\n\nconst цвет = \"😀\"; const later = () => import(\"../model/b\");\nexport function Grid(text: &str) { return <div>{a}</div>; }\nexport const Имя = \"x && y\";\n"
+  },
+  "docs": {
+    "01-front": {
+      "path": ".reading/docs/01-front.md",
+      "tree": {
+        "type": "root",
+        "children": [
+          {
+            "type": "yaml",
+            "value": "title: Слои\nbase: src/\nlayers:\n  views: views\n  model: >\n    model\n    odd/bom.ts\n  y: [y, \"n\"]",
+            "position": { "start": { "line": 1, "offset": 0 }, "end": { "line": 10, "offset": 103 } }
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "value": "Lines ",
+                "position": { "start": { "line": 12, "offset": 105 }, "end": { "line": 12, "offset": 111 } }
+              },
+              {
+                "type": "mdxJsxTextElement",
+                "name": "Lines",
+                "attributes": [{ "name": "layer", "value": "views" }],
+                "children": [],
+                "position": { "start": { "line": 12, "offset": 111 }, "end": { "line": 12, "offset": 134 } }
+              },
+              {
+                "type": "text",
+                "value": ", ",
+                "position": { "start": { "line": 12, "offset": 134 }, "end": { "line": 12, "offset": 136 } }
+              },
+              {
+                "type": "mdxJsxTextElement",
+                "name": "Lines",
+                "attributes": [{ "name": "layer", "value": "model" }],
+                "children": [],
+                "position": { "start": { "line": 12, "offset": 136 }, "end": { "line": 12, "offset": 159 } }
+              },
+              {
+                "type": "text",
+                "value": ", ",
+                "position": { "start": { "line": 12, "offset": 159 }, "end": { "line": 12, "offset": 161 } }
+              },
+              {
+                "type": "mdxJsxTextElement",
+                "name": "Lines",
+                "attributes": [{ "name": "layer", "value": "nope" }],
+                "children": [],
+                "position": { "start": { "line": 12, "offset": 161 }, "end": { "line": 12, "offset": 183 } }
+              },
+              {
+                "type": "text",
+                "value": ", ",
+                "position": { "start": { "line": 12, "offset": 183 }, "end": { "line": 12, "offset": 185 } }
+              },
+              {
+                "type": "mdxJsxTextElement",
+                "name": "Lines",
+                "attributes": [{ "name": "path", "value": "src" }],
+                "children": [],
+                "position": { "start": { "line": 12, "offset": 185 }, "end": { "line": 12, "offset": 205 } }
+              },
+              {
+                "type": "text",
+                "value": ", ",
+                "position": { "start": { "line": 12, "offset": 205 }, "end": { "line": 12, "offset": 207 } }
+              },
+              {
+                "type": "mdxJsxTextElement",
+                "name": "Lines",
+                "attributes": [{ "name": "path", "value": "src/" }],
+                "children": [],
+                "position": { "start": { "line": 12, "offset": 207 }, "end": { "line": 12, "offset": 228 } }
+              },
+              {
+                "type": "text",
+                "value": ", ",
+                "position": { "start": { "line": 12, "offset": 228 }, "end": { "line": 12, "offset": 230 } }
+              },
+              {
+                "type": "mdxJsxTextElement",
+                "name": "Lines",
+                "attributes": [{ "name": "path", "value": "src/odd/long.ts" }],
+                "children": [],
+                "position": { "start": { "line": 12, "offset": 230 }, "end": { "line": 12, "offset": 262 } }
+              },
+              {
+                "type": "text",
+                "value": ", ",
+                "position": { "start": { "line": 12, "offset": 262 }, "end": { "line": 12, "offset": 264 } }
+              },
+              {
+                "type": "mdxJsxTextElement",
+                "name": "Lines",
+                "attributes": [{ "name": "layer", "value": "y" }],
+                "children": [],
+                "position": { "start": { "line": 12, "offset": 264 }, "end": { "line": 12, "offset": 283 } }
+              },
+              {
+                "type": "text",
+                "value": ".",
+                "position": { "start": { "line": 12, "offset": 283 }, "end": { "line": 12, "offset": 284 } }
+              }
+            ],
+            "position": { "start": { "line": 12, "offset": 105 }, "end": { "line": 12, "offset": 284 } }
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "value": "Upward ",
+                "position": { "start": { "line": 14, "offset": 286 }, "end": { "line": 14, "offset": 293 } }
+              },
+              {
+                "type": "mdxJsxTextElement",
+                "name": "Upward",
+                "attributes": [],
+                "children": [],
+                "position": { "start": { "line": 14, "offset": 293 }, "end": { "line": 14, "offset": 303 } }
+              },
+              {
+                "type": "text",
+                "value": ", ",
+                "position": { "start": { "line": 14, "offset": 303 }, "end": { "line": 14, "offset": 305 } }
+              },
+              {
+                "type": "mdxJsxTextElement",
+                "name": "Upward",
+                "attributes": [{ "name": "without", "value": "views" }],
+                "children": [],
+                "position": { "start": { "line": 14, "offset": 305 }, "end": { "line": 14, "offset": 331 } }
+              },
+              {
+                "type": "text",
+                "value": ", ",
+                "position": { "start": { "line": 14, "offset": 331 }, "end": { "line": 14, "offset": 333 } }
+              },
+              {
+                "type": "mdxJsxTextElement",
+                "name": "Upward",
+                "attributes": [{ "name": "without", "value": " y  model " }],
+                "children": [],
+                "position": { "start": { "line": 14, "offset": 333 }, "end": { "line": 14, "offset": 364 } }
+              }
+            ],
+            "position": { "start": { "line": 14, "offset": 286 }, "end": { "line": 14, "offset": 364 } }
+          }
+        ],
+        "position": { "start": { "line": 1, "offset": 0 }, "end": { "line": 15, "offset": 365 } }
+      },
+      "stale": {},
+      "anchors": {},
+      "facts": {
+        "111": { "kind": "value", "text": "7 / 0", "detail": ["1 files, 0 of them tests; non-empty lines"] },
+        "136": { "kind": "value", "text": "13 / 1", "detail": ["6 files, 1 of them tests; non-empty lines"] },
+        "161": { "kind": "error", "message": "No layer \"nope\" in the frontmatter" },
+        "185": { "kind": "value", "text": "1,254 / 1", "detail": ["8 files, 1 of them tests; non-empty lines"] },
+        "207": { "kind": "error", "message": "No files in src/" },
+        "230": { "kind": "value", "text": "1,234 / 0", "detail": ["1 files, 0 of them tests; non-empty lines"] },
+        "264": { "kind": "error", "message": "No files in y" },
+        "293": {
+          "kind": "value",
+          "text": "2",
+          "detail": ["model/a.ts → views/grid.tsx", "model/b.ts → views/grid.tsx"]
+        },
+        "305": { "kind": "value", "text": "0", "detail": [] },
+        "333": { "kind": "value", "text": "0", "detail": [] }
+      },
+      "links": {}
+    },
+    "02-nested": {
+      "path": ".reading/docs/02-nested.md",
+      "tree": {
+        "type": "root",
+        "children": [
+          {
+            "type": "heading",
+            "depth": 1,
+            "children": [
+              {
+                "type": "text",
+                "value": "Nested",
+                "position": { "start": { "line": 1, "offset": 2 }, "end": { "line": 1, "offset": 8 } }
+              }
+            ],
+            "position": { "start": { "line": 1, "offset": 0 }, "end": { "line": 1, "offset": 8 } }
+          },
+          {
+            "type": "mdxJsxFlowElement",
+            "name": "Columns",
+            "attributes": [],
+            "children": [
+              {
+                "type": "mdxJsxFlowElement",
+                "name": "Column",
+                "attributes": [{ "name": "title", "value": "In the \"MR\"" }],
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "Text with ",
+                        "position": { "start": { "line": 6, "offset": 60 }, "end": { "line": 6, "offset": 70 } }
+                      },
+                      {
+                        "type": "mdxJsxTextElement",
+                        "name": "Code",
+                        "attributes": [
+                          { "name": "path", "value": "src/views/grid.tsx" },
+                          { "name": "find", "value": "export function Grid" }
+                        ],
+                        "children": [
+                          {
+                            "type": "strong",
+                            "children": [
+                              {
+                                "type": "text",
+                                "value": "bold",
+                                "position": {
+                                  "start": { "line": 6, "offset": 132 },
+                                  "end": { "line": 6, "offset": 136 }
+                                }
+                              }
+                            ],
+                            "position": { "start": { "line": 6, "offset": 130 }, "end": { "line": 6, "offset": 138 } }
+                          },
+                          {
+                            "type": "text",
+                            "value": " and ",
+                            "position": { "start": { "line": 6, "offset": 138 }, "end": { "line": 6, "offset": 143 } }
+                          },
+                          {
+                            "type": "inlineCode",
+                            "value": "code",
+                            "position": { "start": { "line": 6, "offset": 143 }, "end": { "line": 6, "offset": 149 } }
+                          },
+                          {
+                            "type": "text",
+                            "value": " on\ntwo\nlines",
+                            "position": { "start": { "line": 6, "offset": 149 }, "end": { "line": 8, "offset": 162 } }
+                          }
+                        ],
+                        "position": { "start": { "line": 6, "offset": 70 }, "end": { "line": 8, "offset": 169 } }
+                      },
+                      {
+                        "type": "text",
+                        "value": ".",
+                        "position": { "start": { "line": 8, "offset": 169 }, "end": { "line": 8, "offset": 170 } }
+                      }
+                    ],
+                    "position": { "start": { "line": 6, "offset": 60 }, "end": { "line": 8, "offset": 170 } }
+                  },
+                  {
+                    "type": "list",
+                    "ordered": false,
+                    "children": [
+                      {
+                        "type": "listItem",
+                        "children": [
+                          {
+                            "type": "paragraph",
+                            "children": [
+                              {
+                                "type": "text",
+                                "value": "item ",
+                                "position": {
+                                  "start": { "line": 10, "offset": 174 },
+                                  "end": { "line": 10, "offset": 179 }
+                                }
+                              },
+                              {
+                                "type": "mdxJsxTextElement",
+                                "name": "Code",
+                                "attributes": [{ "name": "path", "value": "src/views/grid.tsx" }],
+                                "children": [],
+                                "position": {
+                                  "start": { "line": 10, "offset": 179 },
+                                  "end": { "line": 10, "offset": 213 }
+                                }
+                              }
+                            ],
+                            "position": { "start": { "line": 10, "offset": 174 }, "end": { "line": 10, "offset": 213 } }
+                          }
+                        ],
+                        "position": { "start": { "line": 10, "offset": 172 }, "end": { "line": 10, "offset": 213 } }
+                      },
+                      {
+                        "type": "listItem",
+                        "children": [
+                          {
+                            "type": "mdxJsxFlowElement",
+                            "name": "Code",
+                            "attributes": [{ "name": "path", "value": "src/nope.ts" }],
+                            "children": [],
+                            "position": { "start": { "line": 11, "offset": 216 }, "end": { "line": 11, "offset": 243 } }
+                          }
+                        ],
+                        "position": { "start": { "line": 11, "offset": 214 }, "end": { "line": 11, "offset": 243 } }
+                      }
+                    ],
+                    "position": { "start": { "line": 10, "offset": 172 }, "end": { "line": 11, "offset": 243 } }
+                  }
+                ],
+                "position": { "start": { "line": 4, "offset": 20 }, "end": { "line": 13, "offset": 254 } }
+              },
+              {
+                "type": "mdxJsxFlowElement",
+                "name": "Column",
+                "attributes": [{ "name": "title", "value": "Second" }],
+                "children": [
+                  {
+                    "type": "mdxJsxFlowElement",
+                    "name": "Code",
+                    "attributes": [
+                      { "name": "path", "value": "src/model/a.ts" },
+                      { "name": "find", "value": "export const a" },
+                      { "name": "to", "value": "export { Grid" }
+                    ],
+                    "children": [],
+                    "position": { "start": { "line": 15, "offset": 281 }, "end": { "line": 15, "offset": 352 } }
+                  },
+                  {
+                    "type": "mdxJsxFlowElement",
+                    "name": "Code",
+                    "attributes": [
+                      { "name": "path", "value": "src/model/a.ts" },
+                      { "name": "find", "value": "export const a" },
+                      { "name": "to", "value": "gone" }
+                    ],
+                    "children": [],
+                    "position": { "start": { "line": 16, "offset": 355 }, "end": { "line": 16, "offset": 417 } }
+                  },
+                  {
+                    "type": "mdxJsxFlowElement",
+                    "name": "Code",
+                    "attributes": [
+                      { "name": "path", "value": "src/model/a.ts" },
+                      { "name": "find", "value": "import" }
+                    ],
+                    "children": [],
+                    "position": { "start": { "line": 16, "offset": 418 }, "end": { "line": 16, "offset": 462 } }
+                  }
+                ],
+                "position": { "start": { "line": 14, "offset": 255 }, "end": { "line": 17, "offset": 472 } }
+              }
+            ],
+            "position": { "start": { "line": 3, "offset": 10 }, "end": { "line": 18, "offset": 483 } }
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "mdxJsxTextElement",
+                "name": "Unknown",
+                "attributes": [],
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "inside ",
+                    "position": { "start": { "line": 20, "offset": 516 }, "end": { "line": 20, "offset": 523 } }
+                  },
+                  {
+                    "type": "mdxJsxTextElement",
+                    "name": "Code",
+                    "attributes": [
+                      { "name": "path", "value": "src/model/a.ts" },
+                      { "name": "find", "value": "gone" }
+                    ],
+                    "children": [],
+                    "position": { "start": { "line": 20, "offset": 523 }, "end": { "line": 20, "offset": 564 } }
+                  }
+                ],
+                "position": { "start": { "line": 20, "offset": 485 }, "end": { "line": 20, "offset": 574 } }
+              }
+            ],
+            "position": { "start": { "line": 20, "offset": 485 }, "end": { "line": 20, "offset": 574 } }
+          },
+          {
+            "type": "mdxJsxFlowElement",
+            "name": "Lines",
+            "attributes": [{ "name": "path", "value": "src/model" }],
+            "children": [],
+            "position": { "start": { "line": 22, "offset": 576 }, "end": { "line": 22, "offset": 602 } }
+          },
+          {
+            "type": "blockquote",
+            "children": [
+              {
+                "type": "mdxJsxFlowElement",
+                "name": "Code",
+                "attributes": [
+                  { "name": "path", "value": "src/model/a.ts" },
+                  { "name": "find", "value": "export" }
+                ],
+                "children": [],
+                "position": { "start": { "line": 24, "offset": 606 }, "end": { "line": 27, "offset": 660 } }
+              },
+              {
+                "type": "paragraph",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "quoted",
+                    "position": { "start": { "line": 28, "offset": 663 }, "end": { "line": 28, "offset": 669 } }
+                  }
+                ],
+                "position": { "start": { "line": 28, "offset": 663 }, "end": { "line": 28, "offset": 669 } }
+              }
+            ],
+            "position": { "start": { "line": 24, "offset": 604 }, "end": { "line": 28, "offset": 669 } }
+          }
+        ],
+        "position": { "start": { "line": 1, "offset": 0 }, "end": { "line": 29, "offset": 670 } }
+      },
+      "stale": {},
+      "anchors": {
+        "70": { "kind": "found", "lines": [7, 7] },
+        "216": { "kind": "no-file" },
+        "281": { "kind": "found", "lines": [2, 4] },
+        "355": { "kind": "no-match", "text": "gone" },
+        "418": { "kind": "found", "lines": [1, 1] },
+        "523": { "kind": "no-match", "text": "gone" },
+        "606": { "kind": "found", "lines": [2, 2] }
+      },
+      "facts": {
+        "576": { "kind": "value", "text": "11 / 1", "detail": ["5 files, 1 of them tests; non-empty lines"] }
+      },
+      "links": {}
+    },
+    "03-table": {
+      "path": ".reading/docs/03-table.md",
+      "tree": {
+        "type": "root",
+        "children": [
+          {
+            "type": "table",
+            "children": [
+              {
+                "type": "tableRow",
+                "children": [
+                  {
+                    "type": "tableCell",
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "Name",
+                        "position": { "start": { "line": 1, "offset": 2 }, "end": { "line": 1, "offset": 6 } }
+                      }
+                    ],
+                    "position": { "start": { "line": 1, "offset": 0 }, "end": { "line": 1, "offset": 7 } }
+                  },
+                  {
+                    "type": "tableCell",
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "Where",
+                        "position": { "start": { "line": 1, "offset": 9 }, "end": { "line": 1, "offset": 14 } }
+                      }
+                    ],
+                    "position": { "start": { "line": 1, "offset": 7 }, "end": { "line": 1, "offset": 16 } }
+                  }
+                ],
+                "position": { "start": { "line": 1, "offset": 0 }, "end": { "line": 1, "offset": 16 } }
+              },
+              {
+                "type": "tableRow",
+                "children": [
+                  {
+                    "type": "tableCell",
+                    "children": [
+                      {
+                        "type": "inlineCode",
+                        "value": "a | b",
+                        "position": { "start": { "line": 3, "offset": 33 }, "end": { "line": 3, "offset": 41 } }
+                      }
+                    ],
+                    "position": { "start": { "line": 3, "offset": 31 }, "end": { "line": 3, "offset": 42 } }
+                  },
+                  {
+                    "type": "tableCell",
+                    "children": [
+                      {
+                        "type": "mdxJsxTextElement",
+                        "name": "Code",
+                        "attributes": [
+                          { "name": "path", "value": "src/model/a.ts" },
+                          { "name": "find", "value": "export const a" }
+                        ],
+                        "children": [],
+                        "position": { "start": { "line": 3, "offset": 44 }, "end": { "line": 3, "offset": 96 } }
+                      }
+                    ],
+                    "position": { "start": { "line": 3, "offset": 42 }, "end": { "line": 3, "offset": 98 } }
+                  }
+                ],
+                "position": { "start": { "line": 3, "offset": 31 }, "end": { "line": 3, "offset": 98 } }
+              },
+              {
+                "type": "tableRow",
+                "children": [
+                  {
+                    "type": "tableCell",
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "Имя 😀",
+                        "position": { "start": { "line": 4, "offset": 101 }, "end": { "line": 4, "offset": 107 } }
+                      }
+                    ],
+                    "position": { "start": { "line": 4, "offset": 99 }, "end": { "line": 4, "offset": 108 } }
+                  },
+                  {
+                    "type": "tableCell",
+                    "children": [
+                      {
+                        "type": "mdxJsxTextElement",
+                        "name": "Code",
+                        "attributes": [
+                          { "name": "path", "value": "src/views/grid.tsx" },
+                          { "name": "find", "value": "export const Имя = \"x && y" }
+                        ],
+                        "children": [],
+                        "position": { "start": { "line": 4, "offset": 110 }, "end": { "line": 4, "offset": 191 } }
+                      },
+                      {
+                        "type": "text",
+                        "value": " and ",
+                        "position": { "start": { "line": 4, "offset": 191 }, "end": { "line": 4, "offset": 196 } }
+                      },
+                      {
+                        "type": "link",
+                        "url": "https://example.com/?a=1&b=2",
+                        "children": [
+                          {
+                            "type": "text",
+                            "value": "a link",
+                            "position": { "start": { "line": 4, "offset": 197 }, "end": { "line": 4, "offset": 203 } }
+                          }
+                        ],
+                        "position": { "start": { "line": 4, "offset": 196 }, "end": { "line": 4, "offset": 242 } }
+                      }
+                    ],
+                    "position": { "start": { "line": 4, "offset": 108 }, "end": { "line": 4, "offset": 244 } }
+                  }
+                ],
+                "position": { "start": { "line": 4, "offset": 99 }, "end": { "line": 4, "offset": 244 } }
+              },
+              {
+                "type": "tableRow",
+                "children": [
+                  {
+                    "type": "tableCell",
+                    "children": [
+                      {
+                        "type": "delete",
+                        "children": [
+                          {
+                            "type": "text",
+                            "value": "gone",
+                            "position": { "start": { "line": 5, "offset": 249 }, "end": { "line": 5, "offset": 253 } }
+                          }
+                        ],
+                        "position": { "start": { "line": 5, "offset": 247 }, "end": { "line": 5, "offset": 255 } }
+                      },
+                      {
+                        "type": "text",
+                        "value": " ",
+                        "position": { "start": { "line": 5, "offset": 255 }, "end": { "line": 5, "offset": 256 } }
+                      },
+                      {
+                        "type": "mdxJsxTextElement",
+                        "name": "Code",
+                        "attributes": [
+                          { "name": "path", "value": "src/nope.ts" },
+                          { "name": "find", "value": "x" }
+                        ],
+                        "children": [
+                          {
+                            "type": "text",
+                            "value": "label",
+                            "position": { "start": { "line": 5, "offset": 290 }, "end": { "line": 5, "offset": 295 } }
+                          }
+                        ],
+                        "position": { "start": { "line": 5, "offset": 256 }, "end": { "line": 5, "offset": 302 } }
+                      }
+                    ],
+                    "position": { "start": { "line": 5, "offset": 245 }, "end": { "line": 5, "offset": 303 } }
+                  },
+                  {
+                    "type": "tableCell",
+                    "children": [
+                      {
+                        "type": "link",
+                        "url": "https://example.com/x",
+                        "children": [
+                          {
+                            "type": "text",
+                            "value": "https://example.com/x",
+                            "position": { "start": { "line": 5, "offset": 305 }, "end": { "line": 5, "offset": 326 } }
+                          }
+                        ],
+                        "position": { "start": { "line": 5, "offset": 305 }, "end": { "line": 5, "offset": 326 } }
+                      },
+                      {
+                        "type": "text",
+                        "value": ", ",
+                        "position": { "start": { "line": 5, "offset": 326 }, "end": { "line": 5, "offset": 328 } }
+                      },
+                      {
+                        "type": "link",
+                        "url": "http://www.example.com",
+                        "children": [
+                          {
+                            "type": "text",
+                            "value": "www.example.com",
+                            "position": { "start": { "line": 5, "offset": 328 }, "end": { "line": 5, "offset": 343 } }
+                          }
+                        ],
+                        "position": { "start": { "line": 5, "offset": 328 }, "end": { "line": 5, "offset": 343 } }
+                      },
+                      {
+                        "type": "text",
+                        "value": ".",
+                        "position": { "start": { "line": 5, "offset": 343 }, "end": { "line": 5, "offset": 344 } }
+                      }
+                    ],
+                    "position": { "start": { "line": 5, "offset": 303 }, "end": { "line": 5, "offset": 346 } }
+                  }
+                ],
+                "position": { "start": { "line": 5, "offset": 245 }, "end": { "line": 5, "offset": 346 } }
+              },
+              {
+                "type": "tableRow",
+                "children": [
+                  {
+                    "type": "tableCell",
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "short",
+                        "position": { "start": { "line": 6, "offset": 349 }, "end": { "line": 6, "offset": 354 } }
+                      }
+                    ],
+                    "position": { "start": { "line": 6, "offset": 347 }, "end": { "line": 6, "offset": 356 } }
+                  }
+                ],
+                "position": { "start": { "line": 6, "offset": 347 }, "end": { "line": 6, "offset": 356 } }
+              }
+            ],
+            "position": { "start": { "line": 1, "offset": 0 }, "end": { "line": 6, "offset": 356 } }
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "value": "After ",
+                "position": { "start": { "line": 8, "offset": 358 }, "end": { "line": 8, "offset": 364 } }
+              },
+              {
+                "type": "image",
+                "url": "a.png",
+                "position": { "start": { "line": 8, "offset": 364 }, "end": { "line": 8, "offset": 379 } }
+              },
+              {
+                "type": "text",
+                "value": " and ",
+                "position": { "start": { "line": 8, "offset": 379 }, "end": { "line": 8, "offset": 384 } }
+              },
+              {
+                "type": "linkReference",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "ref",
+                    "position": { "start": { "line": 8, "offset": 385 }, "end": { "line": 8, "offset": 388 } }
+                  }
+                ],
+                "position": { "start": { "line": 8, "offset": 384 }, "end": { "line": 8, "offset": 392 } }
+              },
+              {
+                "type": "text",
+                "value": " and ",
+                "position": { "start": { "line": 8, "offset": 392 }, "end": { "line": 8, "offset": 397 } }
+              },
+              {
+                "type": "linkReference",
+                "children": [
+                  {
+                    "type": "mdxJsxTextElement",
+                    "name": "Code",
+                    "attributes": [
+                      { "name": "path", "value": "src/model/a.ts" },
+                      { "name": "find", "value": "const a" }
+                    ],
+                    "children": [],
+                    "position": { "start": { "line": 8, "offset": 398 }, "end": { "line": 8, "offset": 443 } }
+                  }
+                ],
+                "position": { "start": { "line": 8, "offset": 397 }, "end": { "line": 8, "offset": 447 } }
+              },
+              {
+                "type": "text",
+                "value": " and note",
+                "position": { "start": { "line": 8, "offset": 447 }, "end": { "line": 8, "offset": 456 } }
+              },
+              {
+                "type": "footnoteReference",
+                "position": { "start": { "line": 8, "offset": 456 }, "end": { "line": 8, "offset": 460 } }
+              },
+              {
+                "type": "text",
+                "value": ".",
+                "position": { "start": { "line": 8, "offset": 460 }, "end": { "line": 8, "offset": 461 } }
+              }
+            ],
+            "position": { "start": { "line": 8, "offset": 358 }, "end": { "line": 8, "offset": 461 } }
+          },
+          {
+            "type": "definition",
+            "url": "https://example.com",
+            "position": { "start": { "line": 10, "offset": 463 }, "end": { "line": 10, "offset": 487 } }
+          },
+          {
+            "type": "footnoteDefinition",
+            "children": [
+              {
+                "type": "paragraph",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "A note with ",
+                    "position": { "start": { "line": 11, "offset": 494 }, "end": { "line": 11, "offset": 506 } }
+                  },
+                  {
+                    "type": "mdxJsxTextElement",
+                    "name": "Code",
+                    "attributes": [{ "name": "path", "value": "src/model/a.ts" }],
+                    "children": [],
+                    "position": { "start": { "line": 11, "offset": 506 }, "end": { "line": 11, "offset": 536 } }
+                  }
+                ],
+                "position": { "start": { "line": 11, "offset": 494 }, "end": { "line": 11, "offset": 536 } }
+              }
+            ],
+            "position": { "start": { "line": 11, "offset": 488 }, "end": { "line": 11, "offset": 536 } }
+          }
+        ],
+        "position": { "start": { "line": 1, "offset": 0 }, "end": { "line": 12, "offset": 537 } }
+      },
+      "stale": {},
+      "anchors": {
+        "44": { "kind": "found", "lines": [2, 2] },
+        "110": { "kind": "found", "lines": [8, 8] },
+        "256": { "kind": "no-file" },
+        "398": { "kind": "found", "lines": [2, 2] }
+      },
+      "facts": {},
+      "links": {}
+    },
+    "04-cyrillic": {
+      "path": ".reading/docs/04-cyrillic.md",
+      "tree": {
+        "type": "root",
+        "children": [
+          {
+            "type": "yaml",
+            "value": "title: \"Кириллица 😀\"",
+            "position": { "start": { "line": 1, "offset": 0 }, "end": { "line": 3, "offset": 29 } }
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "value": "Привет, 😀 мир: ",
+                "position": { "start": { "line": 5, "offset": 31 }, "end": { "line": 5, "offset": 47 } }
+              },
+              {
+                "type": "mdxJsxTextElement",
+                "name": "Code",
+                "attributes": [
+                  { "name": "path", "value": "src/views/grid.tsx" },
+                  { "name": "find", "value": "цвет" }
+                ],
+                "children": [],
+                "position": { "start": { "line": 5, "offset": 47 }, "end": { "line": 5, "offset": 93 } }
+              },
+              {
+                "type": "text",
+                "value": " и ещё ",
+                "position": { "start": { "line": 5, "offset": 93 }, "end": { "line": 5, "offset": 100 } }
+              },
+              {
+                "type": "mdxJsxTextElement",
+                "name": "Code",
+                "attributes": [
+                  { "name": "path", "value": "src/views/grid.tsx" },
+                  { "name": "find", "value": "Имя" }
+                ],
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "слово\nна двух строках",
+                    "position": { "start": { "line": 5, "offset": 143 }, "end": { "line": 6, "offset": 164 } }
+                  }
+                ],
+                "position": { "start": { "line": 5, "offset": 100 }, "end": { "line": 6, "offset": 171 } }
+              },
+              {
+                "type": "text",
+                "value": ".",
+                "position": { "start": { "line": 6, "offset": 171 }, "end": { "line": 6, "offset": 172 } }
+              }
+            ],
+            "position": { "start": { "line": 5, "offset": 31 }, "end": { "line": 6, "offset": 172 } }
+          },
+          {
+            "type": "list",
+            "ordered": false,
+            "children": [
+              {
+                "type": "listItem",
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "пункт 😀 ",
+                        "position": { "start": { "line": 8, "offset": 176 }, "end": { "line": 8, "offset": 185 } }
+                      },
+                      {
+                        "type": "mdxJsxTextElement",
+                        "name": "Code",
+                        "attributes": [
+                          { "name": "path", "value": "src/model/b.ts" },
+                          { "name": "find", "value": "emoji" }
+                        ],
+                        "children": [],
+                        "position": { "start": { "line": 8, "offset": 185 }, "end": { "line": 8, "offset": 228 } }
+                      }
+                    ],
+                    "position": { "start": { "line": 8, "offset": 176 }, "end": { "line": 8, "offset": 228 } }
+                  },
+                  {
+                    "type": "code",
+                    "lang": "ts",
+                    "value": "const a = \"код\";",
+                    "position": { "start": { "line": 10, "offset": 232 }, "end": { "line": 12, "offset": 262 } }
+                  },
+                  {
+                    "type": "list",
+                    "ordered": true,
+                    "children": [
+                      {
+                        "type": "listItem",
+                        "children": [
+                          {
+                            "type": "paragraph",
+                            "children": [
+                              {
+                                "type": "text",
+                                "value": "вложенный",
+                                "position": {
+                                  "start": { "line": 14, "offset": 269 },
+                                  "end": { "line": 14, "offset": 278 }
+                                }
+                              }
+                            ],
+                            "position": { "start": { "line": 14, "offset": 269 }, "end": { "line": 14, "offset": 278 } }
+                          }
+                        ],
+                        "position": { "start": { "line": 14, "offset": 266 }, "end": { "line": 14, "offset": 278 } }
+                      },
+                      {
+                        "type": "listItem",
+                        "children": [
+                          {
+                            "type": "mdxJsxFlowElement",
+                            "name": "Code",
+                            "attributes": [
+                              { "name": "path", "value": "src/model/b.ts" },
+                              { "name": "find", "value": "crlf" }
+                            ],
+                            "children": [],
+                            "position": { "start": { "line": 15, "offset": 284 }, "end": { "line": 15, "offset": 326 } }
+                          }
+                        ],
+                        "position": { "start": { "line": 15, "offset": 281 }, "end": { "line": 15, "offset": 326 } }
+                      }
+                    ],
+                    "position": { "start": { "line": 14, "offset": 266 }, "end": { "line": 15, "offset": 326 } }
+                  }
+                ],
+                "position": { "start": { "line": 8, "offset": 174 }, "end": { "line": 15, "offset": 326 } }
+              }
+            ],
+            "position": { "start": { "line": 8, "offset": 174 }, "end": { "line": 15, "offset": 326 } }
+          },
+          {
+            "type": "list",
+            "ordered": false,
+            "children": [
+              {
+                "type": "listItem",
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "дело ",
+                        "position": { "start": { "line": 17, "offset": 334 }, "end": { "line": 17, "offset": 339 } }
+                      },
+                      {
+                        "type": "mdxJsxTextElement",
+                        "name": "Code",
+                        "attributes": [
+                          { "name": "path", "value": "src/odd/bom.ts" },
+                          { "name": "find", "value": "first" }
+                        ],
+                        "children": [],
+                        "position": { "start": { "line": 17, "offset": 339 }, "end": { "line": 17, "offset": 382 } }
+                      }
+                    ],
+                    "position": { "start": { "line": 17, "offset": 334 }, "end": { "line": 17, "offset": 382 } }
+                  }
+                ],
+                "position": { "start": { "line": 17, "offset": 328 }, "end": { "line": 17, "offset": 382 } }
+              },
+              {
+                "type": "listItem",
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "готово",
+                        "position": { "start": { "line": 18, "offset": 389 }, "end": { "line": 18, "offset": 395 } }
+                      }
+                    ],
+                    "position": { "start": { "line": 18, "offset": 389 }, "end": { "line": 18, "offset": 395 } }
+                  }
+                ],
+                "position": { "start": { "line": 18, "offset": 383 }, "end": { "line": 18, "offset": 395 } }
+              }
+            ],
+            "position": { "start": { "line": 17, "offset": 328 }, "end": { "line": 18, "offset": 395 } }
+          }
+        ],
+        "position": { "start": { "line": 1, "offset": 0 }, "end": { "line": 19, "offset": 396 } }
+      },
+      "stale": {},
+      "anchors": {
+        "47": { "kind": "found", "lines": [6, 6] },
+        "100": { "kind": "found", "lines": [8, 8] },
+        "185": { "kind": "found", "lines": [1, 1] },
+        "284": { "kind": "found", "lines": [3, 3] },
+        "339": { "kind": "found", "lines": [1, 1] }
+      },
+      "facts": {},
+      "links": {}
+    },
+    "05-crlf": {
+      "path": ".reading/docs/05-crlf.md",
+      "tree": {
+        "type": "root",
+        "children": [
+          {
+            "type": "yaml",
+            "value": "title: CRLF",
+            "position": { "start": { "line": 1, "offset": 0 }, "end": { "line": 3, "offset": 21 } }
+          },
+          {
+            "type": "heading",
+            "depth": 1,
+            "children": [
+              {
+                "type": "text",
+                "value": "Заголовок",
+                "position": { "start": { "line": 5, "offset": 27 }, "end": { "line": 5, "offset": 36 } }
+              }
+            ],
+            "position": { "start": { "line": 5, "offset": 25 }, "end": { "line": 5, "offset": 36 } }
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "value": "Line ",
+                "position": { "start": { "line": 7, "offset": 40 }, "end": { "line": 7, "offset": 45 } }
+              },
+              {
+                "type": "mdxJsxTextElement",
+                "name": "Code",
+                "attributes": [
+                  { "name": "path", "value": "src/model/b.ts" },
+                  { "name": "find", "value": "crlf" }
+                ],
+                "children": [],
+                "position": { "start": { "line": 7, "offset": 45 }, "end": { "line": 7, "offset": 87 } }
+              },
+              {
+                "type": "text",
+                "value": " and\r\nnext ",
+                "position": { "start": { "line": 7, "offset": 87 }, "end": { "line": 8, "offset": 98 } }
+              },
+              {
+                "type": "mdxJsxTextElement",
+                "name": "b",
+                "attributes": [],
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "one\r\ntwo",
+                    "position": { "start": { "line": 8, "offset": 101 }, "end": { "line": 9, "offset": 109 } }
+                  }
+                ],
+                "position": { "start": { "line": 8, "offset": 98 }, "end": { "line": 9, "offset": 113 } }
+              }
+            ],
+            "position": { "start": { "line": 7, "offset": 40 }, "end": { "line": 9, "offset": 113 } }
+          },
+          {
+            "type": "list",
+            "ordered": false,
+            "children": [
+              {
+                "type": "listItem",
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "a",
+                        "position": { "start": { "line": 11, "offset": 119 }, "end": { "line": 11, "offset": 120 } }
+                      }
+                    ],
+                    "position": { "start": { "line": 11, "offset": 119 }, "end": { "line": 11, "offset": 120 } }
+                  }
+                ],
+                "position": { "start": { "line": 11, "offset": 117 }, "end": { "line": 11, "offset": 120 } }
+              },
+              {
+                "type": "listItem",
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "b",
+                        "position": { "start": { "line": 12, "offset": 124 }, "end": { "line": 12, "offset": 125 } }
+                      }
+                    ],
+                    "position": { "start": { "line": 12, "offset": 124 }, "end": { "line": 12, "offset": 125 } }
+                  }
+                ],
+                "position": { "start": { "line": 12, "offset": 122 }, "end": { "line": 12, "offset": 125 } }
+              }
+            ],
+            "position": { "start": { "line": 11, "offset": 117 }, "end": { "line": 12, "offset": 125 } }
+          },
+          {
+            "type": "code",
+            "lang": "mermaid",
+            "value": "flowchart LR\r\n  a --> b\r\n  click a \"code:src/model/b.ts#crlf\"",
+            "position": { "start": { "line": 14, "offset": 129 }, "end": { "line": 18, "offset": 207 } }
+          },
+          {
+            "type": "mdxJsxFlowElement",
+            "name": "Columns",
+            "attributes": [],
+            "children": [
+              {
+                "type": "mdxJsxFlowElement",
+                "name": "Column",
+                "attributes": [],
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "x",
+                        "position": { "start": { "line": 23, "offset": 234 }, "end": { "line": 23, "offset": 235 } }
+                      }
+                    ],
+                    "position": { "start": { "line": 23, "offset": 234 }, "end": { "line": 23, "offset": 235 } }
+                  }
+                ],
+                "position": { "start": { "line": 21, "offset": 222 }, "end": { "line": 25, "offset": 248 } }
+              }
+            ],
+            "position": { "start": { "line": 20, "offset": 211 }, "end": { "line": 26, "offset": 260 } }
+          }
+        ],
+        "position": { "start": { "line": 1, "offset": 0 }, "end": { "line": 27, "offset": 262 } }
+      },
+      "stale": {},
+      "anchors": { "45": { "kind": "found", "lines": [3, 3] } },
+      "facts": {},
+      "links": {
+        "code:src/model/b.ts#crlf": {
+          "path": "src/model/b.ts",
+          "anchor": { "kind": "found", "lines": [3, 3] },
+          "line": 14
+        }
+      }
+    },
+    "06-mermaid": {
+      "path": ".reading/docs/06-mermaid.md",
+      "tree": {
+        "type": "root",
+        "children": [
+          {
+            "type": "heading",
+            "depth": 1,
+            "children": [
+              {
+                "type": "text",
+                "value": "Diagram",
+                "position": { "start": { "line": 1, "offset": 2 }, "end": { "line": 1, "offset": 9 } }
+              }
+            ],
+            "position": { "start": { "line": 1, "offset": 0 }, "end": { "line": 1, "offset": 9 } }
+          },
+          {
+            "type": "code",
+            "lang": "mermaid",
+            "value": "flowchart LR\n  a[\"src\"] --> b\n  click a \"code:src/model/a.ts\"\n  click b href \"code:src/model/a.ts#export const a\" \"tip\"\n  click c \"code:src/nope.ts#x\"\n  click d \"code:src/model/a.ts#gone#twice\"\n  click e \"https://example.com\"\n  click f \"code:../outside.ts\"\n  click g \"code:src/model/a.ts#\"",
+            "position": { "start": { "line": 3, "offset": 11 }, "end": { "line": 13, "offset": 315 } }
+          },
+          {
+            "type": "list",
+            "ordered": false,
+            "children": [
+              {
+                "type": "listItem",
+                "children": [
+                  {
+                    "type": "code",
+                    "lang": "mermaid",
+                    "value": "flowchart LR\n  click a \"code:src/nope.ts\"",
+                    "position": { "start": { "line": 15, "offset": 319 }, "end": { "line": 18, "offset": 381 } }
+                  }
+                ],
+                "position": { "start": { "line": 15, "offset": 317 }, "end": { "line": 18, "offset": 381 } }
+              }
+            ],
+            "position": { "start": { "line": 15, "offset": 317 }, "end": { "line": 18, "offset": 381 } }
+          },
+          {
+            "type": "code",
+            "lang": "mermaid",
+            "value": "click a \"code:src/model/a.ts\"",
+            "position": { "start": { "line": 20, "offset": 383 }, "end": { "line": 22, "offset": 433 } }
+          }
+        ],
+        "position": { "start": { "line": 1, "offset": 0 }, "end": { "line": 23, "offset": 434 } }
+      },
+      "stale": {},
+      "anchors": {},
+      "facts": {},
+      "links": {
+        "code:src/model/a.ts": { "path": "src/model/a.ts", "anchor": { "kind": "found", "lines": [1, 1] }, "line": 20 },
+        "code:src/model/a.ts#export const a": {
+          "path": "src/model/a.ts",
+          "anchor": { "kind": "found", "lines": [2, 2] },
+          "line": 3
+        },
+        "code:src/nope.ts#x": { "path": "src/nope.ts", "anchor": { "kind": "no-file" }, "line": 3 },
+        "code:src/nope.ts": { "path": "src/nope.ts", "anchor": { "kind": "no-file" }, "line": 15 },
+        "code:src/model/a.ts#gone#twice": {
+          "path": "src/model/a.ts",
+          "anchor": { "kind": "no-match", "text": "gone#twice" },
+          "line": 3
+        },
+        "code:../outside.ts": { "path": "../outside.ts", "anchor": { "kind": "no-file" }, "line": 3 },
+        "code:src/model/a.ts#": { "path": "src/model/a.ts", "anchor": { "kind": "found", "lines": [1, 1] }, "line": 3 }
+      }
+    },
+    "07-attributes": {
+      "path": ".reading/docs/07-attributes.md",
+      "tree": {
+        "type": "root",
+        "children": [
+          {
+            "type": "mdxJsxFlowElement",
+            "name": "Code",
+            "attributes": [
+              { "name": "path", "value": "src/views/grid.tsx" },
+              { "name": "find", "value": "Grid(text: &str" }
+            ],
+            "children": [],
+            "position": { "start": { "line": 1, "offset": 0 }, "end": { "line": 1, "offset": 57 } }
+          },
+          {
+            "type": "mdxJsxFlowElement",
+            "name": "Code",
+            "attributes": [
+              { "name": "path", "value": "src/views/grid.tsx" },
+              { "name": "find", "value": "&& y\"" }
+            ],
+            "children": [],
+            "position": { "start": { "line": 2, "offset": 58 }, "end": { "line": 2, "offset": 105 } }
+          },
+          {
+            "type": "mdxJsxFlowElement",
+            "name": "Code",
+            "attributes": [
+              { "name": "path", "value": "src/views/grid.tsx" },
+              { "name": "find", "value": "const later = () => import(" }
+            ],
+            "children": [],
+            "position": { "start": { "line": 3, "offset": 106 }, "end": { "line": 3, "offset": 175 } }
+          },
+          {
+            "type": "mdxJsxFlowElement",
+            "name": "Code",
+            "attributes": [
+              { "name": "path", "value": "src/views/grid.tsx" },
+              { "name": "path", "value": "other.ts" }
+            ],
+            "children": [],
+            "position": { "start": { "line": 4, "offset": 176 }, "end": { "line": 4, "offset": 226 } }
+          },
+          {
+            "type": "mdxJsxFlowElement",
+            "name": "Code",
+            "attributes": [{ "name": "path", "value": "../outside.ts" }],
+            "children": [],
+            "position": { "start": { "line": 5, "offset": 227 }, "end": { "line": 5, "offset": 256 } }
+          },
+          {
+            "type": "mdxJsxFlowElement",
+            "name": "Code",
+            "attributes": [
+              { "name": "path", "value": "../outside.ts" },
+              { "name": "find", "value": "x" }
+            ],
+            "children": [],
+            "position": { "start": { "line": 6, "offset": 257 }, "end": { "line": 6, "offset": 295 } }
+          },
+          {
+            "type": "mdxJsxFlowElement",
+            "name": "Code",
+            "attributes": [{ "name": "path", "value": "/src/model/a.ts" }],
+            "children": [],
+            "position": { "start": { "line": 7, "offset": 296 }, "end": { "line": 7, "offset": 327 } }
+          },
+          {
+            "type": "mdxJsxFlowElement",
+            "name": "Code",
+            "attributes": [
+              { "name": "path", "value": "./src//model/a.ts" },
+              { "name": "find", "value": "const a" }
+            ],
+            "children": [],
+            "position": { "start": { "line": 8, "offset": 328 }, "end": { "line": 8, "offset": 376 } }
+          },
+          {
+            "type": "mdxJsxFlowElement",
+            "name": "Code",
+            "attributes": [{ "name": "path", "value": "src" }],
+            "children": [],
+            "position": { "start": { "line": 9, "offset": 377 }, "end": { "line": 9, "offset": 396 } }
+          },
+          {
+            "type": "mdxJsxFlowElement",
+            "name": "Code",
+            "attributes": [{ "name": "find", "value": "x" }],
+            "children": [],
+            "position": { "start": { "line": 10, "offset": 397 }, "end": { "line": 10, "offset": 438 } }
+          },
+          {
+            "type": "mdxJsxFlowElement",
+            "name": "Code",
+            "attributes": [{ "name": "find", "value": "x" }],
+            "children": [],
+            "position": { "start": { "line": 11, "offset": 439 }, "end": { "line": 11, "offset": 456 } }
+          },
+          {
+            "type": "mdxJsxFlowElement",
+            "name": "Code",
+            "attributes": [
+              { "name": "path", "value": "src/model/a.ts" },
+              { "name": "find", "value": "" }
+            ],
+            "children": [],
+            "position": { "start": { "line": 12, "offset": 457 }, "end": { "line": 12, "offset": 495 } }
+          },
+          {
+            "type": "mdxJsxFlowElement",
+            "name": "Code",
+            "attributes": [
+              { "name": "path", "value": "src/model/a.ts" },
+              { "name": "find", "value": "export const a = 1;" },
+              { "name": "to", "value": "Grid }" }
+            ],
+            "children": [],
+            "position": { "start": { "line": 13, "offset": 496 }, "end": { "line": 14, "offset": 567 } }
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "value": "Text &str\" and & and &nope; ",
+                "position": { "start": { "line": 16, "offset": 569 }, "end": { "line": 16, "offset": 601 } }
+              },
+              {
+                "type": "inlineCode",
+                "value": "&str\"",
+                "position": { "start": { "line": 16, "offset": 601 }, "end": { "line": 16, "offset": 608 } }
+              },
+              {
+                "type": "text",
+                "value": " ",
+                "position": { "start": { "line": 16, "offset": 608 }, "end": { "line": 16, "offset": 609 } }
+              },
+              {
+                "type": "link",
+                "url": "https://e.com/?a&b",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "x",
+                    "position": { "start": { "line": 16, "offset": 610 }, "end": { "line": 16, "offset": 611 } }
+                  }
+                ],
+                "position": { "start": { "line": 16, "offset": 609 }, "end": { "line": 16, "offset": 639 } }
+              }
+            ],
+            "position": { "start": { "line": 16, "offset": 569 }, "end": { "line": 16, "offset": 639 } }
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "link",
+                "url": "https://e.com/b",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "https://e.com/a",
+                    "position": { "start": { "line": 18, "offset": 642 }, "end": { "line": 18, "offset": 657 } }
+                  }
+                ],
+                "position": { "start": { "line": 18, "offset": 641 }, "end": { "line": 18, "offset": 675 } }
+              },
+              {
+                "type": "text",
+                "value": " and ",
+                "position": { "start": { "line": 18, "offset": 675 }, "end": { "line": 18, "offset": 680 } }
+              },
+              {
+                "type": "link",
+                "url": "https://e.com",
+                "children": [
+                  {
+                    "type": "strong",
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "www.e.com",
+                        "position": { "start": { "line": 18, "offset": 683 }, "end": { "line": 18, "offset": 692 } }
+                      }
+                    ],
+                    "position": { "start": { "line": 18, "offset": 681 }, "end": { "line": 18, "offset": 694 } }
+                  }
+                ],
+                "position": { "start": { "line": 18, "offset": 680 }, "end": { "line": 18, "offset": 710 } }
+              }
+            ],
+            "position": { "start": { "line": 18, "offset": 641 }, "end": { "line": 18, "offset": 710 } }
+          },
+          {
+            "type": "code",
+            "value": "indented <Code path=\"src/model/a.ts\" /> code",
+            "position": { "start": { "line": 20, "offset": 712 }, "end": { "line": 20, "offset": 760 } }
+          }
+        ],
+        "position": { "start": { "line": 1, "offset": 0 }, "end": { "line": 21, "offset": 761 } }
+      },
+      "stale": {},
+      "anchors": {
+        "0": { "kind": "found", "lines": [7, 7] },
+        "58": { "kind": "found", "lines": [8, 8] },
+        "106": { "kind": "found", "lines": [6, 6] },
+        "227": { "kind": "no-file" },
+        "257": { "kind": "no-file" },
+        "328": { "kind": "found", "lines": [2, 2] },
+        "457": { "kind": "found", "lines": [1, 1] },
+        "496": { "kind": "found", "lines": [2, 4] }
+      },
+      "facts": {},
+      "links": {}
+    },
+    "08-lists": {
+      "path": ".reading/docs/08-lists.md",
+      "tree": {
+        "type": "root",
+        "children": [
+          {
+            "type": "list",
+            "ordered": true,
+            "children": [
+              {
+                "type": "listItem",
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "One",
+                        "position": { "start": { "line": 1, "offset": 3 }, "end": { "line": 1, "offset": 6 } }
+                      }
+                    ],
+                    "position": { "start": { "line": 1, "offset": 3 }, "end": { "line": 1, "offset": 6 } }
+                  },
+                  {
+                    "type": "code",
+                    "lang": "js",
+                    "value": "const a = <b>;",
+                    "position": { "start": { "line": 3, "offset": 11 }, "end": { "line": 5, "offset": 41 } }
+                  },
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "after",
+                        "position": { "start": { "line": 7, "offset": 46 }, "end": { "line": 7, "offset": 51 } }
+                      }
+                    ],
+                    "position": { "start": { "line": 7, "offset": 46 }, "end": { "line": 7, "offset": 51 } }
+                  },
+                  {
+                    "type": "list",
+                    "ordered": false,
+                    "children": [
+                      {
+                        "type": "listItem",
+                        "children": [
+                          {
+                            "type": "paragraph",
+                            "children": [
+                              {
+                                "type": "text",
+                                "value": "deep",
+                                "position": { "start": { "line": 9, "offset": 58 }, "end": { "line": 9, "offset": 62 } }
+                              }
+                            ],
+                            "position": { "start": { "line": 9, "offset": 58 }, "end": { "line": 9, "offset": 62 } }
+                          },
+                          {
+                            "type": "list",
+                            "ordered": false,
+                            "children": [
+                              {
+                                "type": "listItem",
+                                "children": [
+                                  {
+                                    "type": "paragraph",
+                                    "children": [
+                                      {
+                                        "type": "text",
+                                        "value": "deeper",
+                                        "position": {
+                                          "start": { "line": 10, "offset": 70 },
+                                          "end": { "line": 10, "offset": 76 }
+                                        }
+                                      }
+                                    ],
+                                    "position": {
+                                      "start": { "line": 10, "offset": 70 },
+                                      "end": { "line": 10, "offset": 76 }
+                                    }
+                                  },
+                                  {
+                                    "type": "mdxJsxFlowElement",
+                                    "name": "Code",
+                                    "attributes": [
+                                      { "name": "path", "value": "src/model/a.ts" },
+                                      { "name": "find", "value": "const a" }
+                                    ],
+                                    "children": [],
+                                    "position": {
+                                      "start": { "line": 12, "offset": 85 },
+                                      "end": { "line": 12, "offset": 130 }
+                                    }
+                                  }
+                                ],
+                                "position": {
+                                  "start": { "line": 10, "offset": 68 },
+                                  "end": { "line": 12, "offset": 130 }
+                                }
+                              }
+                            ],
+                            "position": { "start": { "line": 10, "offset": 68 }, "end": { "line": 12, "offset": 130 } }
+                          }
+                        ],
+                        "position": { "start": { "line": 9, "offset": 56 }, "end": { "line": 12, "offset": 130 } }
+                      }
+                    ],
+                    "position": { "start": { "line": 9, "offset": 56 }, "end": { "line": 12, "offset": 130 } }
+                  }
+                ],
+                "position": { "start": { "line": 1, "offset": 0 }, "end": { "line": 12, "offset": 130 } }
+              },
+              {
+                "type": "listItem",
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "Two\nlazy\ncontinued",
+                        "position": { "start": { "line": 14, "offset": 135 }, "end": { "line": 16, "offset": 156 } }
+                      }
+                    ],
+                    "position": { "start": { "line": 14, "offset": 135 }, "end": { "line": 16, "offset": 156 } }
+                  }
+                ],
+                "position": { "start": { "line": 14, "offset": 132 }, "end": { "line": 16, "offset": 156 } }
+              }
+            ],
+            "position": { "start": { "line": 1, "offset": 0 }, "end": { "line": 16, "offset": 156 } }
+          },
+          {
+            "type": "list",
+            "ordered": false,
+            "children": [
+              {
+                "type": "listItem",
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "a",
+                        "position": { "start": { "line": 18, "offset": 160 }, "end": { "line": 18, "offset": 161 } }
+                      }
+                    ],
+                    "position": { "start": { "line": 18, "offset": 160 }, "end": { "line": 18, "offset": 161 } }
+                  }
+                ],
+                "position": { "start": { "line": 18, "offset": 158 }, "end": { "line": 18, "offset": 161 } }
+              },
+              {
+                "type": "listItem",
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "b",
+                        "position": { "start": { "line": 19, "offset": 164 }, "end": { "line": 19, "offset": 165 } }
+                      }
+                    ],
+                    "position": { "start": { "line": 19, "offset": 164 }, "end": { "line": 19, "offset": 165 } }
+                  }
+                ],
+                "position": { "start": { "line": 19, "offset": 162 }, "end": { "line": 19, "offset": 165 } }
+              }
+            ],
+            "position": { "start": { "line": 18, "offset": 158 }, "end": { "line": 19, "offset": 165 } }
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "value": "para",
+                "position": { "start": { "line": 22, "offset": 168 }, "end": { "line": 22, "offset": 172 } }
+              },
+              {
+                "type": "break",
+                "position": { "start": { "line": 22, "offset": 172 }, "end": { "line": 23, "offset": 175 } }
+              },
+              {
+                "type": "text",
+                "value": "hard break",
+                "position": { "start": { "line": 23, "offset": 175 }, "end": { "line": 23, "offset": 185 } }
+              },
+              {
+                "type": "break",
+                "position": { "start": { "line": 23, "offset": 185 }, "end": { "line": 24, "offset": 187 } }
+              },
+              {
+                "type": "text",
+                "value": "slash",
+                "position": { "start": { "line": 24, "offset": 187 }, "end": { "line": 24, "offset": 192 } }
+              }
+            ],
+            "position": { "start": { "line": 22, "offset": 168 }, "end": { "line": 24, "offset": 192 } }
+          },
+          {
+            "type": "heading",
+            "depth": 1,
+            "children": [
+              {
+                "type": "text",
+                "value": "Setext",
+                "position": { "start": { "line": 26, "offset": 194 }, "end": { "line": 26, "offset": 200 } }
+              }
+            ],
+            "position": { "start": { "line": 26, "offset": 194 }, "end": { "line": 27, "offset": 204 } }
+          },
+          {
+            "type": "thematicBreak",
+            "position": { "start": { "line": 29, "offset": 206 }, "end": { "line": 29, "offset": 209 } }
+          },
+          {
+            "type": "list",
+            "ordered": false,
+            "children": [
+              {
+                "type": "listItem",
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "x",
+                        "position": { "start": { "line": 31, "offset": 213 }, "end": { "line": 31, "offset": 214 } }
+                      }
+                    ],
+                    "position": { "start": { "line": 31, "offset": 213 }, "end": { "line": 31, "offset": 214 } }
+                  },
+                  {
+                    "type": "blockquote",
+                    "children": [
+                      {
+                        "type": "paragraph",
+                        "children": [
+                          {
+                            "type": "text",
+                            "value": "quote",
+                            "position": { "start": { "line": 33, "offset": 220 }, "end": { "line": 33, "offset": 225 } }
+                          }
+                        ],
+                        "position": { "start": { "line": 33, "offset": 220 }, "end": { "line": 33, "offset": 225 } }
+                      },
+                      {
+                        "type": "list",
+                        "ordered": false,
+                        "children": [
+                          {
+                            "type": "listItem",
+                            "children": [
+                              {
+                                "type": "paragraph",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "value": "in quote",
+                                    "position": {
+                                      "start": { "line": 34, "offset": 232 },
+                                      "end": { "line": 34, "offset": 240 }
+                                    }
+                                  }
+                                ],
+                                "position": {
+                                  "start": { "line": 34, "offset": 232 },
+                                  "end": { "line": 34, "offset": 240 }
+                                }
+                              }
+                            ],
+                            "position": { "start": { "line": 34, "offset": 230 }, "end": { "line": 34, "offset": 240 } }
+                          }
+                        ],
+                        "position": { "start": { "line": 34, "offset": 230 }, "end": { "line": 34, "offset": 240 } }
+                      }
+                    ],
+                    "position": { "start": { "line": 33, "offset": 218 }, "end": { "line": 34, "offset": 240 } }
+                  }
+                ],
+                "position": { "start": { "line": 31, "offset": 211 }, "end": { "line": 34, "offset": 240 } }
+              }
+            ],
+            "position": { "start": { "line": 31, "offset": 211 }, "end": { "line": 34, "offset": 240 } }
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "delete",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "del",
+                    "position": { "start": { "line": 36, "offset": 244 }, "end": { "line": 36, "offset": 247 } }
+                  }
+                ],
+                "position": { "start": { "line": 36, "offset": 242 }, "end": { "line": 36, "offset": 249 } }
+              },
+              {
+                "type": "text",
+                "value": " ",
+                "position": { "start": { "line": 36, "offset": 249 }, "end": { "line": 36, "offset": 250 } }
+              },
+              {
+                "type": "emphasis",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "em ",
+                    "position": { "start": { "line": 36, "offset": 251 }, "end": { "line": 36, "offset": 254 } }
+                  },
+                  {
+                    "type": "strong",
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "strong",
+                        "position": { "start": { "line": 36, "offset": 256 }, "end": { "line": 36, "offset": 262 } }
+                      }
+                    ],
+                    "position": { "start": { "line": 36, "offset": 254 }, "end": { "line": 36, "offset": 264 } }
+                  }
+                ],
+                "position": { "start": { "line": 36, "offset": 250 }, "end": { "line": 36, "offset": 265 } }
+              },
+              {
+                "type": "text",
+                "value": " a_b_c",
+                "position": { "start": { "line": 36, "offset": 265 }, "end": { "line": 36, "offset": 271 } }
+              }
+            ],
+            "position": { "start": { "line": 36, "offset": 242 }, "end": { "line": 36, "offset": 271 } }
+          }
+        ],
+        "position": { "start": { "line": 1, "offset": 0 }, "end": { "line": 37, "offset": 272 } }
+      },
+      "stale": {},
+      "anchors": { "85": { "kind": "found", "lines": [2, 2] } },
+      "facts": {},
+      "links": {}
+    }
+  },
+  "titles": ["Слои", "nested", "table", "Кириллица 😀", "CRLF", "mermaid", "attributes", "lists"],
+  "broken": [
+    { "doc": "01-front", "line": 12, "problem": "No layer \"nope\" in the frontmatter" },
+    { "doc": "01-front", "line": 12, "problem": "No files in src/" },
+    { "doc": "01-front", "line": 12, "problem": "No files in y" },
+    { "doc": "02-nested", "line": 11, "problem": "src/nope.ts: file is gone" },
+    { "doc": "02-nested", "line": 16, "problem": "src/model/a.ts: \"gone\" not found" },
+    { "doc": "02-nested", "line": 20, "problem": "unknown tag <Unknown>" },
+    { "doc": "02-nested", "line": 20, "problem": "src/model/a.ts: \"gone\" not found" },
+    { "doc": "03-table", "line": 5, "problem": "src/nope.ts: file is gone" },
+    { "doc": "05-crlf", "line": 8, "problem": "unknown tag <b>" },
+    { "doc": "06-mermaid", "line": 20, "problem": "diagram: PeleError: No diagram type detected for the given text." },
+    { "doc": "06-mermaid", "line": 3, "problem": "diagram: src/nope.ts: file is gone" },
+    { "doc": "06-mermaid", "line": 3, "problem": "diagram: src/model/a.ts: \"gone#twice\" not found" },
+    { "doc": "06-mermaid", "line": 3, "problem": "diagram: ../outside.ts: file is gone" },
+    { "doc": "06-mermaid", "line": 15, "problem": "diagram: src/nope.ts: file is gone" },
+    { "doc": "07-attributes", "line": 5, "problem": "../outside.ts: file is gone" },
+    { "doc": "07-attributes", "line": 6, "problem": "../outside.ts: file is gone" }
+  ],
+  "linked": [
+    "src/views/grid.tsx",
+    "src/nope.ts",
+    "src/model/a.ts",
+    "src/views/grid.tsx",
+    "../outside.ts",
+    "/src/model/a.ts",
+    "src"
+  ],
+  "snapshots": {
+    "01-front.json": "{\"source\":\"51d65b064e7816acd32e4122ef2520bc4e558288\",\"links\":{}}",
+    "02-nested.json": "{\"source\":\"f6bc9162312058d7572ba9468c6e739ec8ce52aa\",\"links\":{\"src/views/grid.tsx\\nexport function Grid\\n\":\"export function Grid(text: &str) { return <div>{a}</div>; }\",\"src/model/a.ts\\nexport const a\\nexport { Grid\":\"export const a = 1;\\n\\nexport { Grid };\",\"src/model/a.ts\\nimport\\n\":\"import { Grid } from \\\"../views/grid\\\";\",\"src/model/a.ts\\nexport\\n\":\"export const a = 1;\"}}",
+    "03-table.json": "{\"source\":\"0724c893fcd8c94260e243f9acb2769f2c90183e\",\"links\":{\"src/model/a.ts\\nexport const a\\n\":\"export const a = 1;\",\"src/views/grid.tsx\\nexport const Имя = \\\"x && y\\n\":\"export const Имя = \\\"x && y\\\";\",\"src/model/a.ts\\nconst a\\n\":\"export const a = 1;\"}}",
+    "04-cyrillic.json": "{\"source\":\"c528a7d1cb27d713b16b2b9e727d132f7bf464fb\",\"links\":{\"src/views/grid.tsx\\nцвет\\n\":\"const цвет = \\\"😀\\\"; const later = () => import(\\\"../model/b\\\");\",\"src/views/grid.tsx\\nИмя\\n\":\"export const Имя = \\\"x && y\\\";\",\"src/model/b.ts\\nemoji\\n\":\"const emoji = \\\"😀\\\"; const load = import(`../views/grid`);\",\"src/model/b.ts\\ncrlf\\n\":\"export const crlf = 1;\\r\",\"src/odd/bom.ts\\nfirst\\n\":\"first line\"}}",
+    "05-crlf.json": "{\"source\":\"bf9ee8d1c8c5a8f376dd8d5518b51a2c88477b38\",\"links\":{\"src/model/b.ts\\ncrlf\\n\":\"export const crlf = 1;\\r\"}}",
+    "06-mermaid.json": "{\"source\":\"b999d5dd6313991e8f05f4c92633d632465e3334\",\"links\":{}}",
+    "07-attributes.json": "{\"source\":\"dcde22e515eea3987c6dbe637e89cd96d05b0e09\",\"links\":{\"src/views/grid.tsx\\nGrid(text: &str\\n\":\"export function Grid(text: &str) { return <div>{a}</div>; }\",\"src/views/grid.tsx\\n&& y\\\"\\n\":\"export const Имя = \\\"x && y\\\";\",\"src/views/grid.tsx\\nconst later = () => import(\\n\":\"const цвет = \\\"😀\\\"; const later = () => import(\\\"../model/b\\\");\",\"./src//model/a.ts\\nconst a\\n\":\"export const a = 1;\",\"src/model/a.ts\\n\\n\":\"import { Grid } from \\\"../views/grid\\\";\",\"src/model/a.ts\\nexport const a = 1;\\nGrid }\":\"export const a = 1;\\n\\nexport { Grid };\"}}",
+    "08-lists.json": "{\"source\":\"7a8ae191285d804c1fba2994172c5c38af8a410d\",\"links\":{\"src/model/a.ts\\nconst a\\n\":\"export const a = 1;\"}}"
+  }
+}

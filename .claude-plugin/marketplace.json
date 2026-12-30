@@ -1,0 +1,11 @@
+{
+  "name": "fidele",
+  "owner": { "name": "fidele" },
+  "plugins": [
+    {
+      "name": "fidele",
+      "source": "./plugin",
+      "description": "Shows in Fidele what Claude does about your comments, and reminds it to answer them."
+    }
+  ]
+}
